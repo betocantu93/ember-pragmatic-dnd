@@ -11,6 +11,9 @@
  *   `assert.matches(actual, expected)` compares with those sentinels allowed.
  */
 import QUnit from 'qunit';
+import { tracked } from '@glimmer/tracking';
+import { modifier } from 'ember-modifier';
+import { destroy } from '@ember/destroyable';
 import type {
   CleanupFn,
   DragLocation,
@@ -72,6 +75,8 @@ function uninstall(): void {
 export function setupPdnd(hooks: NestedHooks): void {
   hooks.beforeEach(() => install());
   hooks.afterEach(() => {
+    // upstream's per-test `cleanup()` for monitors registered with `testOwner()`
+    owners.splice(0).forEach((o) => destroy(o));
     reset();
     uninstall();
   });
@@ -416,7 +421,8 @@ export function normalize(actual: unknown, expected: unknown): unknown {
 }
 
 /** `expect(fn).toHaveBeenCalledWith(...expected)` (any call matches). */
-export function calledWith(assert: Assert, fn: Spy, ...expected: unknown[]): void {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function calledWith(assert: Assert, fn: Spy<any[], any>, ...expected: unknown[]): void {
   const match = fn.calls.find((call) => QUnit.equiv(call, normalize(call, expected)));
   if (match) {
     assert.true(true, 'called with the expected arguments');
@@ -427,11 +433,105 @@ export function calledWith(assert: Assert, fn: Spy, ...expected: unknown[]): voi
 }
 
 /** `expect(fn).toHaveBeenCalledTimes(n)` */
-export function calledTimes(assert: Assert, fn: Spy, times: number): void {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function calledTimes(assert: Assert, fn: Spy<any[], any>, times: number): void {
   assert.strictEqual(fn.callCount, times, `called ${times} time(s)`);
 }
 
 /** `expect(actual).toEqual(expected)` with matcher sentinels. */
 export function equal(assert: Assert, actual: unknown, expected: unknown, message?: string): void {
   assert.deepEqual(actual, normalize(actual, expected), message);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Ember helpers for the ports
+// ---------------------------------------------------------------------------------------------
+
+/** The rendered element with `data-test="<name>"`. */
+export function byTest(name: string): HTMLElement {
+  const found = document.querySelector(`[data-test="${name}"]`);
+  if (!found) throw new Error(`no element with data-test="${name}"`);
+  return found as HTMLElement;
+}
+
+/**
+ * An element reference for args that take an element rendered in the same template (upstream's
+ * `dragHandle`): `{{ref handle}}` on the element, `dragHandle=handle.current` on the draggable.
+ * Element modifiers install innermost first, so a ref on a child is set before the parent's
+ * `{{draggable}}` installs.
+ */
+export class Ref<T extends Element = HTMLElement> {
+  @tracked current: T | null = null;
+}
+
+export const ref = modifier<{ Element: Element; Args: { Positional: [Ref<Element>] } }>(
+  (element, [target]) => {
+    target.current = element;
+  },
+);
+
+/**
+ * `jest.spyOn(object, key)`: replaces `object[key]` with a spy (calling `impl`, or the original
+ * when `callThrough`). Returns the spy and a restore function.
+ */
+export function spyOn<T extends object, K extends keyof T>(
+  object: T,
+  key: K,
+  impl?: (...args: never[]) => unknown,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+): { spy: Spy<any[], any>; restore: () => void } {
+  const original = object[key];
+  const s = spy(impl as never);
+  object[key] = s as never;
+  return {
+    spy: s,
+    restore: () => {
+      object[key] = original;
+    },
+  };
+}
+
+const owners: object[] = [];
+
+/**
+ * A destroyable owner for `monitorForElements(owner, args)` and friends, destroyed after the test
+ * (where upstream calls the monitor's cleanup at the end of a test). Destroy it earlier with
+ * `destroy(owner)` from `@ember/destroyable` where upstream cleans up mid-test.
+ */
+export function testOwner(): object {
+  const o = {};
+  owners.push(o);
+  return o;
+}
+
+/**
+ * `new DragEvent(type, { bubbles: true, cancelable: true })` with a `dataTransfer`: jsdom's
+ * polyfill creates one for events constructed without it, real browsers do not (and upstream
+ * ignores a "dragstart" without one).
+ */
+export function dragEvent(type: string, init: DragEventInit = {}): DragEvent {
+  return new DragEvent(type, {
+    bubbles: true,
+    cancelable: true,
+    dataTransfer: recordingDataTransfer(),
+    ...init,
+  });
+}
+
+/**
+ * A `DataTransfer` whose `dropEffect` keeps what is written to it. Chrome ignores writes to
+ * `dropEffect` on a script-constructed `DataTransfer` (outside of a real drag operation it always
+ * reads `"none"`); jsdom's polyfill, which upstream's specs run against, keeps them.
+ */
+export function recordingDataTransfer(): DataTransfer {
+  const dataTransfer = new DataTransfer();
+  let dropEffect: DataTransfer['dropEffect'] = 'none';
+  Object.defineProperty(dataTransfer, 'dropEffect', {
+    configurable: true,
+    get: () => dropEffect,
+    set: (value: DataTransfer['dropEffect']) => {
+      if (['none', 'copy', 'link', 'move'].includes(value)) dropEffect = value;
+    },
+  });
+  return dataTransfer;
 }

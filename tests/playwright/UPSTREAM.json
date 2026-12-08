@@ -1,0 +1,22 @@
+{
+  "repo": "https://github.com/atlassian/pragmatic-drag-and-drop.git",
+  "commit": "d5913ed39fcfddf52c3d6f5a7c61acd0900a9d82",
+  "date": "2026-12-03T02:53:55+00:00",
+  "root": "tests/playwright/upstream",
+  "files": {
+    "packages/auto-scroll/__tests__/playwright/over-element-smoke-test.spec.tsx": "81dcd28b560744ebcf14d22f515abeea5e9b562805727ba6df8b527441473039",
+    "packages/auto-scroll/__tests__/playwright/unsafe-overflow-smoke-test.spec.tsx": "c6c506cd8ee19931b25e93108327dcec14d2e03dd0d0fd3e0cfe909af0bd8f6e",
+    "packages/core/__tests__/playwright/external-files.spec.ts": "e796f67e4a47742c1c57b2dd428109f54817c7821c6bdd96223344259220a8e7",
+    "packages/core/__tests__/playwright/honey-pot-with-popover.spec.ts": "150d9314c965c41852cce3e99392f11e33da4989eb67f76ebfa5cb5f6082cebe",
+    "packages/core/__tests__/playwright/honey-pot.spec.ts": "796262db69d40523cf1b5845257fcab3c690d8968e7d3dfcb3228ee6e6af5e0c",
+    "packages/core/__tests__/playwright/iframe.spec.ts": "dfe2aeb44ada68fa2d1af6aee6b4ddf89993635d6231230ee2f5e77b59e93bfe",
+    "packages/core/__tests__/playwright/scroll-just-enough-into-view.spec.ts": "67670251820228391efeb4995b41e05ba00ebee88c6474eeb995214ee7795f61",
+    "packages/core/__tests__/playwright/stickiness.spec.tsx": "a12c012e0a3db5a539505d2db03ce0e953733fb665b41d1a5bbe6b6184645c7d",
+    "packages/core/__tests__/playwright/text-selection.spec.ts": "2a3a323a8cf2f2a75793f75fb735c3863747f4e95b60f1b2e595b5159bf81960",
+    "packages/documentation/__tests__/playwright/board.spec.ts": "6809c26e2da577b6b18caaa2507aef3d22c0d35c48ec188c0ed8bd10f18e165b",
+    "packages/documentation/__tests__/playwright/list-menu-focus.spec.ts": "896239a1cc3f48e2e65c84337d4554e043ea298c110932d9fa282d0bdaf40eea",
+    "packages/documentation/__tests__/playwright/tree.spec.ts": "251fb4d5cff714ea67bcf6e3fc76b4f7140dfa15c0f6fb08f64c9dd92ac1fab0",
+    "packages/documentation/examples/pieces/tree-legacy/constants.ts": "8a9b08a2c18ef75880bf4d5964c427643a1b756c0647c4fe0ab318460d3961a1",
+    "packages/react-accessibility/__tests__/playwright/drag-handle-menu-focus.spec.tsx": "a086ccb3bc4ec50a4e6c0064ed7252c18082b668cb8505dfde6abfcd6ac296ac"
+  }
+}

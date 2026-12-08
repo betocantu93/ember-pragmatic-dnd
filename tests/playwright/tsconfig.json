@@ -1,0 +1,17 @@
+{
+  // Playwright reads `paths` from here: the vendored specs import Atlassian-internal test packages,
+  // which resolve to small shims with the same API (shim/README.md).
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@af/integration-testing": ["./shim/integration-testing.ts"],
+      "@atlassian/a11y-playwright-testing/skip-decorator": ["./shim/skip-decorator.ts"]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "playwright",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pragmatic drag and drop's framework-agnostic Playwright specs (vendored verbatim, see UPSTREAM.json), run against the Ember examples",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.0.0",
+    "tiny-invariant": "^1.3.3",
+    "typescript": "~6.0.3"
+  }
+}

@@ -48,7 +48,12 @@ export type ElementMonitorArgs = MonitorArgs<ElementDragType>;
  * `{{draggable}}`'s named args: upstream's `draggable()` args without `element` (the modifier's
  * element), plus `state`.
  */
-export type DraggableModifierArgs = Omit<DraggableArgs, 'element'> & {
+export type DraggableModifierArgs = Omit<DraggableArgs, 'element' | 'dragHandle'> & {
+  /**
+   * The part of the element that starts a drag. `null` (e.g. a ref not set yet) means no handle.
+   * Read when a drag starts, so it can be set after the modifier installs.
+   */
+  dragHandle?: Element | null;
   /** Kept current with this draggable's lifecycle. */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   state?: DraggableState<any>;

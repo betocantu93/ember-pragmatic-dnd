@@ -1,0 +1,127 @@
+/* Upstream's examples render inside Atlaskit's example page with its global styles
+ * (documentation/examples/util/global-styles.tsx): ADS body font and colors. */
+html,
+body {
+  margin: 0;
+  font: var(--ds-font-body);
+  color: var(--ds-text);
+  background: var(--ds-surface);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.examples-index {
+  padding: 24px;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Shared Atlaskit stand-ins (app/lib/ui)
+ * ------------------------------------------------------------------------------------------- */
+.ex-badge {
+  display: inline-flex;
+  min-width: 24px;
+  justify-content: center;
+  padding: 0 var(--ds-space-075);
+  border-radius: var(--ds-radius-full, 999px);
+  background: var(--ds-background-neutral);
+  color: var(--ds-text);
+  font: var(--ds-font-body-small);
+}
+.ex-avatar {
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--ds-background-neutral-bold, #505258);
+  color: var(--ds-surface);
+  box-shadow: 0 0 0 2px var(--ds-surface);
+}
+.ex-avatar svg { width: 70%; height: 70%; margin-top: 30%; }
+.ex-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.ex-avatar--small { width: 24px; height: 24px; }
+.ex-avatar--medium { width: 32px; height: 32px; }
+.ex-avatar--large { width: 40px; height: 40px; }
+.ex-lozenge {
+  display: inline-block;
+  padding: 0 var(--ds-space-050);
+  border-radius: var(--ds-radius-small);
+  background: var(--ds-background-neutral);
+  color: var(--ds-text-subtle);
+  font: var(--ds-font-body-small);
+  font-weight: var(--ds-font-weight-bold, 653);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ex-menu-anchor { position: relative; display: inline-flex; }
+.ex-menu-anchor > .ex-menu { top: 100%; left: 0; }
+.ex-menu {
+  position: absolute;
+  z-index: 10;
+  min-width: 160px;
+  margin-top: var(--ds-space-050);
+  padding: var(--ds-space-050) 0;
+  border-radius: var(--ds-radius-small);
+  background: var(--ds-surface-overlay);
+  box-shadow: var(--ds-shadow-overlay);
+}
+.ex-menu__item {
+  display: block;
+  width: 100%;
+  padding: var(--ds-space-100) var(--ds-space-200);
+  border: 0;
+  background: transparent;
+  color: var(--ds-text);
+  font: var(--ds-font-body);
+  text-align: start;
+  cursor: pointer;
+}
+.ex-menu__item:hover,
+.ex-menu__item:focus-visible {
+  background: var(--ds-background-neutral-subtle-hovered);
+  outline: none;
+  box-shadow: inset 2px 0 0 var(--ds-border-selected);
+}
+.ex-menu__item[aria-disabled='true'] { color: var(--ds-text-disabled); cursor: not-allowed; }
+
+/* ---------------------------------------------------------------------------------------------
+ * documentation/list
+ * ------------------------------------------------------------------------------------------- */
+.list-container {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  border: var(--ds-border-width) solid var(--ds-border);
+}
+.list-item-container {
+  position: relative;
+  background-color: var(--ds-surface);
+  border-width: 0;
+  border-bottom-width: var(--ds-border-width);
+  border-style: solid;
+  border-color: var(--ds-border);
+}
+.list-item-container:last-of-type { border-width: 0; }
+.list-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--ds-space-050);
+  padding: var(--ds-space-100);
+}
+.list-item.is-dragging { opacity: 0.4; }
+.list-item__label { flex-grow: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.list-item__meta { display: flex; align-items: center; gap: var(--ds-space-100); }
+.list-item-preview {
+  max-width: 360px;
+  padding: var(--ds-space-050) var(--ds-space-100);
+  border-radius: var(--ds-radius-small);
+  background-color: var(--ds-surface-overlay);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
