@@ -13,8 +13,8 @@ specs run against them unedited.
 
 | | |
 |---|---|
-| Upstream Playwright specs (vendored verbatim, 13 files) | 48/48 on Chromium; Firefox and WebKit in CI |
-| Upstream unit tests ported to QUnit (names kept) | 143, all passing; QUnit total 152/152 |
+| Upstream Playwright specs (vendored verbatim, 13 files, 48 tests) | Chromium 48/48, WebKit 48/48, Firefox 42/48 (0 failures; 4 skipped by upstream, 2 known Firefox/Playwright issues proved with no-Ember controls) |
+| Upstream unit tests ported to QUnit (names kept) | 143; QUnit 152/152 on Ember 5.8, 5.12, 6.4, 6.8, 6.12, latest, beta, alpha |
 | Official examples ported | 24 examples + 8 tutorial steps + 12 drop-indicator showcases |
 | 1,000-card board | same frame times and DOM work as raw upstream calls; mount ~10% slower |
 

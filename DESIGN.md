@@ -3,7 +3,7 @@
 Ember bindings for Atlassian's [Pragmatic drag and drop](https://atlassian.design/components/pragmatic-drag-and-drop)
 (`@atlaskit/pragmatic-drag-and-drop` 4.x and its optional packages), plus Glimmer ports of its two
 React-only packages (`react-drop-indicator`, `react-accessibility`).
-Design date: 2026-12-08. Status: M0–M4 implemented; Firefox/WebKit e2e and the try matrix run in CI only (section 9).
+Design date: 2026-12-08. Status: M0–M4 implemented; CI green on all 8 Ember scenarios and 3 browsers (section 9).
 
 Reference checkout: `atlassian/pragmatic-drag-and-drop` at `d5913ed39fcfddf52c3d6f5a7c61acd0900a9d82`
 (2026-12-03), the commit pinned in `tests/playwright/UPSTREAM.json`.
@@ -204,7 +204,14 @@ Every example lives at `examples/ember/app/examples/<upstream package>/<example>
 | flourish/examples/basic.tsx | flourish/basic.gts | own spec | ported, passes |
 | (none: performance) | ember/performance.gts | ember/perf/performance.spec.ts | section 7 |
 
-**Totals.** Upstream's vendored specs: 13 files, **48/48 tests pass on Chromium** (Firefox and WebKit run in CI). Our own example specs (`tests/playwright/ember/**`): 35/35.
+**Totals (CI).** Upstream's vendored specs, 13 files, 48 tests: **Chromium 48/48, WebKit 48/48,
+Firefox 42/48 with 0 failures**: 4 skipped by upstream itself (`fixTest` on the iframe spec,
+"Playwright bug when dragging from parent → iframe") and 2 listed in
+`tests/playwright/shim/known-browser-failures.ts` (auto-scroll over-element hangs; honey-pot
+"after a drag" is flaky). For both, a no-Ember control (`tests/playwright/ember/controls/`: plain DOM
+calling upstream's functions directly) fails the same way on Firefox, so the cause is Firefox +
+Playwright's drag emulation, not the Ember layer. Our own specs (`tests/playwright/ember/**`): all
+pass on all three (perf runs on Chromium only).
 
 Not ported (and why): `iframe-board`, `trello-like-board-iframe` (embed a separate React app),
 `board-with-multi-drag`, `board-with-overflow-scroll`, `flash-prototype`, `deferred`,
@@ -233,7 +240,7 @@ dependency guardrails, iframe/window detection, external data parsing, public ut
 auto-scroll and live-region unit suites (pure functions, used unwrapped), and react-drop-indicator's
 `react-safety.test.tsx` (React suspense/strict mode/SSR hydration have no Ember equivalent).
 
-**Counts.** 143 upstream unit tests, all names kept: 95 from 23 core spec files and 48 from react-drop-indicator's colors suite; with 8 Ember-only tests (state, live args, unregistering, auto-scroll), QUnit runs **152/152** on Ember 7.4 and 6.4 LTS locally (the other `.try.mjs` scenarios run in CI).
+**Counts.** 143 upstream unit tests, all names kept: 95 from 23 core spec files and 48 from react-drop-indicator's colors suite; with 8 Ember-only tests (state, live args, unregistering, auto-scroll), QUnit runs **152/152** on every `.try.mjs` scenario in CI: 5.8 and 5.12 LTS (compat build), 6.4, 6.8 and 6.12 LTS, latest, beta, alpha.
 
 ## 7. Performance
 
@@ -261,18 +268,18 @@ timings are recorded, not thresholded.
 | Two copies of core in an app | core is a peer dependency; documented |
 | Custom drag preview timing (render into `container` before `getOffset`) | Ember autorun is a microtask queued before core's; covered by list/board examples |
 | `htmlSafe` styles with user CSS sizes (`@gap`, `@indent`) | same trust model as upstream's inline `style`; documented |
-| Firefox/WebKit only in CI (no local browsers) | CI matrix; failures triaged there |
+| Firefox/WebKit only in CI (no local browsers) | CI matrix; browser-only failures proved with no-Ember controls before being listed as known |
 
 ## 9. Milestones
 
 - **M0** Scaffold (monorepo, blueprint addon, DESIGN.md). Done.
 - **M1** Core bindings: modifiers, monitors, tracked state, auto-scroll modifiers. Done.
 - **M2** Drop indicator + drag handle ports; QUnit ports of upstream unit tests. Done (152/152).
-- **M3** Examples (6.1) passing the vendored specs; 1,000-card performance check. Done on Chromium
-  (48/48 upstream, 35/35 own). Firefox/WebKit: CI only (no local browsers).
+- **M3** Examples (6.1) passing the vendored specs; 1,000-card performance check. Done (6.2 totals).
 - **M4** Docs (42 pages, 48 live demos, smoke-tested), CI (lint, types, publint, tree-shaking check,
   try matrix, Playwright × 3 browsers, docs build + smoke), Pages deploy, publish workflow,
-  RELEASE.md. Done; first CI run pending the push.
+  RELEASE.md. Done; CI green. Publishing waits on the npm trusted publisher (RELEASE.md).
 
-Open: Ember 5.8/5.12 compat scenarios not run locally; examples not ported (6.1 list);
+Open: the 2 known Firefox failures (re-check when Playwright updates its Firefox); examples not
+ported (6.1 list);
 `DragHandleButton` focus ring uses `:focus-visible` rather than `@atlaskit/focus-ring`'s exact styles.
