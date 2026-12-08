@@ -23,6 +23,7 @@
   "bugs": {
     "url": "https://github.com/betocantu93/ember-pragmatic-dnd/issues"
   },
+  "type": "module",
   "imports": {
     "#src/*": "./src/*"
   },

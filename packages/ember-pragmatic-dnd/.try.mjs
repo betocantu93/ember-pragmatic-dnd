@@ -17,7 +17,10 @@ module.exports = async function (defaults) {
   }),
 };
 
+// Classic-era Ember (5.x) apps install @glimmer/tracking and @glimmer/component as packages; the
+// compat build resolves them as virtual peers of ember-source only when the app has them.
 const compatDeps = {
+  '@glimmer/tracking': '^1.1.2',
   '@embroider/compat': '^4.0.3',
   'ember-cli': '^5.12.0',
   'ember-auto-import': '^2.10.0',

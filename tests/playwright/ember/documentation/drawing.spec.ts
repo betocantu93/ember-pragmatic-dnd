@@ -31,7 +31,9 @@ test('drawing: dragging on the canvas draws a line, in the selected color; reset
   await page.mouse.down();
   for (let i = 1; i <= 20; i++) await page.mouse.move(box.x + 50 + i * 15, box.y + 50 + i * 5);
   await page.mouse.up();
-  await expect.poll(() => painted(page)).toBeGreaterThan(1000);
+  // WebKit fires fewer `drag` events per mouse move than Chromium, so fewer segments get painted
+  // (~530 px vs >1000): any visible stroke is a pass.
+  await expect.poll(() => painted(page)).toBeGreaterThan(300);
 
   // the stroke is blue-ish (color.background.accent.blue.subtle)
   const [r, g, b] = await canvas.evaluate((c: HTMLCanvasElement) =>
