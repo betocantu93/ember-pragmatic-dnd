@@ -1,0 +1,31 @@
+{
+  "name": "ember-pragmatic-dnd-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ember-pragmatic-dnd: an Ember port of Atlassian's Pragmatic drag and drop",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/betocantu93/ember-pragmatic-dnd.git"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter ember-pragmatic-dnd build",
+    "dev": "concurrently \"pnpm --filter ember-pragmatic-dnd start\" \"pnpm --filter ember-examples dev\" --names addon,examples --prefixColors auto",
+    "docs:dev": "pnpm --filter docs dev",
+    "docs:build": "pnpm --filter docs build",
+    "docs:preview": "pnpm --filter docs preview",
+    "lint": "pnpm --filter ember-pragmatic-dnd lint && pnpm sync:e2e:check",
+    "test": "pnpm --filter ember-pragmatic-dnd test",
+    "test:e2e": "pnpm build && pnpm --filter playwright test",
+    "sync:e2e": "node scripts/sync-upstream-tests.mjs",
+    "sync:e2e:check": "node scripts/sync-upstream-tests.mjs --check"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">= 22.12"
+  }
+}
