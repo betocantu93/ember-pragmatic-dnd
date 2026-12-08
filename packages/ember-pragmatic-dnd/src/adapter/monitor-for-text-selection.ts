@@ -8,6 +8,13 @@ import type { TextSelectionDragType } from '@atlaskit/pragmatic-drag-and-drop/ty
 import type { MonitorState } from '../state.ts';
 import { monitor } from '../-private/monitor.ts';
 
+export type {
+  TextSelectionDragPayload,
+  TextSelectionEventBasePayload,
+  TextSelectionEventPayloadMap,
+  TextSelectionMonitorGetFeedbackArgs,
+} from '@atlaskit/pragmatic-drag-and-drop/adapter/text-selection-adapter-types';
+
 /** Upstream's `monitorForTextSelection()` args. */
 export type TextSelectionMonitorArgs = Parameters<typeof upstream>[0];
 

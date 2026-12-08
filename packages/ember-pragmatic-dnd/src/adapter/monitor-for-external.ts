@@ -8,6 +8,14 @@ import type { ExternalDragType } from '@atlaskit/pragmatic-drag-and-drop/types';
 import type { MonitorState } from '../state.ts';
 import { monitor } from '../-private/monitor.ts';
 
+export type {
+  ExternalDragPayload,
+  ExternalEventBasePayload,
+  ExternalEventPayloadMap,
+  ExternalMonitorGetFeedbackArgs,
+  NativeMediaType,
+} from '@atlaskit/pragmatic-drag-and-drop/adapter/external-adapter-types';
+
 /** Upstream's `monitorForExternal()` args. */
 export type ExternalMonitorArgs = Parameters<typeof upstream>[0];
 

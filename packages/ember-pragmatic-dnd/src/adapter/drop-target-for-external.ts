@@ -8,6 +8,16 @@ import type { ExternalDragType } from '@atlaskit/pragmatic-drag-and-drop/types';
 import type { DropTargetState } from '../state.ts';
 import { makeDropTargetModifier } from '../-private/drop-target-modifier.ts';
 
+export type {
+  ExternalDragPayload,
+  ExternalEventBasePayload,
+  ExternalEventPayloadMap,
+  ExternalDropTargetEventBasePayload,
+  ExternalDropTargetEventPayloadMap,
+  ExternalDropTargetGetFeedbackArgs,
+  NativeMediaType,
+} from '@atlaskit/pragmatic-drag-and-drop/adapter/external-adapter-types';
+
 /** Upstream's `dropTargetForExternal()` args. */
 export type ExternalDropTargetArgs = Parameters<typeof upstream>[0];
 

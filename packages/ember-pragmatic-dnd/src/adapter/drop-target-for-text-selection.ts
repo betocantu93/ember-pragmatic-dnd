@@ -8,6 +8,15 @@ import type { TextSelectionDragType } from '@atlaskit/pragmatic-drag-and-drop/ty
 import type { DropTargetState } from '../state.ts';
 import { makeDropTargetModifier } from '../-private/drop-target-modifier.ts';
 
+export type {
+  TextSelectionDragPayload,
+  TextSelectionEventBasePayload,
+  TextSelectionEventPayloadMap,
+  TextSelectionDropTargetEventBasePayload,
+  TextSelectionDropTargetEventPayloadMap,
+  TextSelectionDropTargetGetFeedbackArgs,
+} from '@atlaskit/pragmatic-drag-and-drop/adapter/text-selection-adapter-types';
+
 /** Upstream's `dropTargetForTextSelection()` args. */
 export type TextSelectionDropTargetArgs = Parameters<typeof upstream>[0];
 
