@@ -35,10 +35,21 @@ test('drawing: dragging on the canvas draws a line, in the selected color; reset
   // (~530 px vs >1000): any visible stroke is a pass.
   await expect.poll(() => painted(page)).toBeGreaterThan(300);
 
-  // the stroke is blue-ish (color.background.accent.blue.subtle)
-  const [r, g, b] = await canvas.evaluate((c: HTMLCanvasElement) =>
-    Array.from(c.getContext('2d')!.getImageData(50 + 150, 50 + 50, 1, 1).data),
-  );
+  // the stroke is blue-ish (color.background.accent.blue.subtle): average every painted pixel
+  // (a fixed sample point can fall between WebKit's sparser segments)
+  const [r, g, b] = await canvas.evaluate((c: HTMLCanvasElement) => {
+    const { data } = c.getContext('2d')!.getImageData(0, 0, c.width, c.height);
+    const sum = [0, 0, 0];
+    let n = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3]! === 0) continue;
+      sum[0] += data[i]!;
+      sum[1] += data[i + 1]!;
+      sum[2] += data[i + 2]!;
+      n++;
+    }
+    return sum.map((v) => v / Math.max(n, 1));
+  });
   expect(b).toBeGreaterThan(r!);
   expect(b).toBeGreaterThan(g! - 10);
 

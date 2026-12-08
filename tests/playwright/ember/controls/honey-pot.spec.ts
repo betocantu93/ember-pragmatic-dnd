@@ -5,6 +5,10 @@
  */
 import invariant from 'tiny-invariant';
 import { expect as baseExpect, type Locator, test } from '@playwright/test';
+import { applyKnownFailures } from '../../shim/known-browser-failures.ts';
+
+// Same expectations as the upstream test it controls (see shim/known-browser-failures.ts).
+test.beforeEach(({}, testInfo) => applyKnownFailures(testInfo));
 
 type Data = {
 	mouseenter: number;

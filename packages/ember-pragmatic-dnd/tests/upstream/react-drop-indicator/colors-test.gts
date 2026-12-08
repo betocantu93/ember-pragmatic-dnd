@@ -27,10 +27,12 @@ import { DropIndicator as TreeItem } from '#src/drop-indicator/tree-item.gts';
 import type { Colors } from '#src/drop-indicator/types.ts';
 import { Ref, ref } from '../../helpers/pdnd.ts';
 
+// Ember: upstream reads the first <div>; older Ember wraps rendering tests in a <div>, so the
+// indicator is found by its data attribute instead.
 function stroke(container: ParentNode): string {
-  return (container.querySelector('div') as HTMLElement).style.getPropertyValue(
-    '--stroke-color',
-  );
+  return (
+    container.querySelector('[data-drop-indicator]') as HTMLElement
+  ).style.getPropertyValue('--stroke-color');
 }
 
 // Assert token roles: the inline style declares the token (see the header comment).
@@ -213,7 +215,9 @@ module('upstream | react-drop-indicator/colors', function (hooks) {
         />
       </template>,
     );
-    const indicator = this.element.querySelector('div') as HTMLElement;
+    const indicator = this.element.querySelector(
+      '[data-drop-indicator]',
+    ) as HTMLElement;
     const classes = indicator.className;
     const geometry = Array.from(indicator.style)
       .filter((name) => name !== '--stroke-color')
@@ -221,7 +225,10 @@ module('upstream | react-drop-indicator/colors', function (hooks) {
 
     colors.value = 'dedicated';
     await settled();
-    assert.strictEqual(this.element.querySelector('div'), indicator);
+    assert.strictEqual(
+      this.element.querySelector('[data-drop-indicator]'),
+      indicator,
+    );
     assert.strictEqual(
       stroke(this.element),
       token('color.border.dropindicator'),
@@ -245,7 +252,7 @@ module('upstream | react-drop-indicator/colors', function (hooks) {
     );
     // Ember: the line's terminal is a child `<span>`, not a `<div>`, so `div`s are the lines
     const [standard, dedicated] = Array.from(
-      this.element.querySelectorAll<HTMLElement>('div'),
+      this.element.querySelectorAll<HTMLElement>('[data-drop-indicator]'),
     );
     assert.strictEqual(
       standard!.style.getPropertyValue('--stroke-color'),

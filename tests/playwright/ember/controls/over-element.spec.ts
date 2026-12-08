@@ -5,6 +5,10 @@
 import invariant from 'tiny-invariant';
 
 import { expect, test } from '@playwright/test';
+import { applyKnownFailures } from '../../shim/known-browser-failures.ts';
+
+// Same expectations as the upstream test it controls (see shim/known-browser-failures.ts).
+test.beforeEach(({}, testInfo) => applyKnownFailures(testInfo));
 
 test.describe('control (no Ember): over element automatic scrolling', () => {
 	test('should scroll a scrollable element forwards', async ({ page }) => {

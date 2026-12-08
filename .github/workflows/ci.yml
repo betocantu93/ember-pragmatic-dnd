@@ -35,6 +35,8 @@ jobs:
     name: QUnit
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -44,24 +46,20 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      # The try scenarios (packages/ember-pragmatic-dnd/.try.mjs), with each one's env
+      # (ENABLE_COMPAT_BUILD for the 5.x LTS compat builds)
+      - id: set-matrix
+        working-directory: packages/ember-pragmatic-dnd
+        run: echo "matrix=$(pnpm -s dlx @embroider/try list)" >> $GITHUB_OUTPUT
 
   try-scenarios:
-    name: QUnit on ${{ matrix.scenario }}
+    name: QUnit on ${{ matrix.name }}
     runs-on: ubuntu-latest
     needs: test
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      matrix:
-        scenario:
-          - ember-lts-5.8
-          - ember-lts-5.12
-          - ember-lts-6.4
-          - ember-lts-6.8
-          - ember-lts-6.12
-          - ember-latest
-          - ember-beta
-          - ember-alpha
+      matrix: ${{ fromJson(needs.test.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -69,10 +67,11 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm dlx @embroider/try apply ${{ matrix.scenario }}
+      - run: pnpm dlx @embroider/try apply ${{ matrix.name }}
         working-directory: packages/ember-pragmatic-dnd
       - run: pnpm install --no-frozen-lockfile
       - run: pnpm --filter ember-pragmatic-dnd test
+        env: ${{ matrix.env }}
 
   e2e:
     name: Upstream Playwright specs (${{ matrix.browser }})

@@ -10,3 +10,7 @@ monorepo. `../tsconfig.json` maps them (Playwright honors `paths`) to these file
 
 `visitExample('pragmatic-drag-and-drop', '<package>', '<example>')` opens
 `/examples/<package>/<example>`, the Ember port in `examples/ember/app/examples/<package>/<example>.gts`.
+
+`known-browser-failures.ts` lists upstream tests that fail on one browser for reasons outside the
+Ember layer (proved by the no-Ember controls in `../ember/controls/`), and marks them
+expected-to-fail (`fail`) or skipped when flaky (`fixme`).

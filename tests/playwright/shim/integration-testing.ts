@@ -11,6 +11,7 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect as baseExpect, test as base, type Page } from '@playwright/test';
+import { applyKnownFailures } from './known-browser-failures.ts';
 
 export type { Locator, Page } from '@playwright/test';
 
@@ -34,7 +35,8 @@ declare module '@playwright/test' {
 }
 
 export const test = base.extend<{ page: Page }>({
-  page: async ({ page }, use) => {
+  page: async ({ page }, use, testInfo) => {
+    applyKnownFailures(testInfo);
     page.visitExample = async (_groupId, packageId, exampleId, options = {}) => {
       const query = new URLSearchParams();
       for (const [key, value] of Object.entries(options)) {
