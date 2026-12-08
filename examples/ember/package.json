@@ -20,6 +20,7 @@
     "@atlaskit/pragmatic-drag-and-drop-flourish": "^3.2.5",
     "@atlaskit/pragmatic-drag-and-drop-hitbox": "^3.0.0",
     "@atlaskit/pragmatic-drag-and-drop-live-region": "^2.1.0",
+    "@tanstack/virtual-core": "3.19.13",
     "ember-modifier": "^4.3.0",
     "ember-pragmatic-dnd": "workspace:*"
   },

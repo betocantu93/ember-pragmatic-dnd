@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { collectErrors, visit } from '../helpers.ts';
+import { collectErrors, visit } from './helpers.ts';
 
 test('resizing: dragging the divider resizes the sidebar, within its min and max width', async ({ page }) => {
   const errors = collectErrors(page);
@@ -17,6 +17,7 @@ test('resizing: dragging the divider resizes the sidebar, within its min and max
     await page.mouse.move(x, y);
     await page.mouse.down();
     await page.mouse.move(x + Math.sign(dx) * 5, y, { steps: 2 });
+    await page.waitForTimeout(50); // let the browser start the drag
     await page.mouse.move(x + dx, y, { steps: 10 });
     await check?.();
     await page.mouse.up();

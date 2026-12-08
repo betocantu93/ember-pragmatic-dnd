@@ -13,15 +13,13 @@
   border-collapse: separate;
   border-spacing: 0;
 }
-.table-example td,
-.table-example th {
+:where(.table-example) :where(td, th) {
   padding: 4px 8px;
   border: none;
   text-align: left;
 }
-.table-example th { vertical-align: top; }
-.table-example td:last-child,
-.table-example th:last-child { padding-right: 0; }
+:where(.table-example) :where(th) { vertical-align: top; }
+:where(.table-example) :where(td, th):last-child { padding-right: 0; }
 /* Adding a bit more space to the first column for consistency and to give room for the drop
    indicator and the drag handle */
 .table-example th:first-of-type,

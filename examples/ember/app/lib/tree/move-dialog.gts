@@ -104,9 +104,7 @@ export class MoveDialog extends Component<{
               {{on "change" this.onParentChange}}
             >
               {{#each this.options as |opt|}}
-                <option value={{opt.value}} selected={{this.isSelected opt.value this.parentId}}>
-                  {{opt.label}}
-                </option>
+                <option value={{opt.value}} selected={{this.isSelected opt.value this.parentId}}>{{opt.label}}</option>
               {{/each}}
             </select>
           </div>
@@ -123,9 +121,7 @@ export class MoveDialog extends Component<{
               {{on "change" this.onPositionChange}}
             >
               {{#each this.positionOptions as |opt|}}
-                <option value={{opt.value}} selected={{this.isSelected opt.value this.position}}>
-                  {{opt.label}}
-                </option>
+                <option value={{opt.value}} selected={{this.isSelected opt.value this.position}}>{{opt.label}}</option>
               {{/each}}
             </select>
           </div>

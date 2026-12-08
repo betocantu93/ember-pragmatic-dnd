@@ -96,3 +96,12 @@
 .board-card__text { display: flex; flex-direction: column; flex-grow: 1; gap: var(--ds-space-050); min-width: 0; }
 .board-card__role { margin: 0; font: var(--ds-font-body-small); }
 .board-card__button { align-self: start; }
+/* The card's action menu renders next to its trigger (upstream: `shouldRenderToParent`), inside the
+ * column's scroll container. ADS positions it with popper so it is not clipped by that container;
+ * here `position: fixed` (at its static position, below the 24px trigger) does the same. */
+.board-card__button .ex-menu-anchor > .ex-menu {
+  position: fixed;
+  top: auto;
+  left: auto;
+  margin-top: calc(24px + var(--ds-space-050));
+}

@@ -31,6 +31,8 @@ export async function startDrag(
   await page.mouse.move(a!.x + a!.width / 2, a!.y + a!.height / 2);
   await page.mouse.down();
   await page.mouse.move(a!.x + a!.width / 2 + 5, a!.y + a!.height / 2 + 5, { steps: 3 });
+  // let the browser start the drag (dragstart) before moving on
+  await page.waitForTimeout(50);
   const b = await to.boundingBox();
   expect(b).not.toBeNull();
   await page.mouse.move(b!.x + (x ?? b!.width / 2), b!.y + (y ?? b!.height / 2), { steps: 8 });

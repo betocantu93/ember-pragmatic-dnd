@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { collectErrors, visit } from '../helpers.ts';
+import { collectErrors, visit } from './helpers.ts';
 
 /** Number of painted pixels on the canvas. */
 const painted = (page: Page) =>

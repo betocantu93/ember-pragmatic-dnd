@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { collectErrors, startDrag, visit } from '../helpers.ts';
+import { collectErrors, startDrag, visit } from './helpers.ts';
 
 const square = (row: number, col: number) => `.chess-tutorial-square >> nth=${row * 8 + col}`;
 

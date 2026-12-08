@@ -99,6 +99,9 @@ importers:
       '@atlaskit/pragmatic-drag-and-drop-live-region':
         specifier: ^2.1.0
         version: 2.1.0
+      '@tanstack/virtual-core':
+        specifier: 3.19.13
+        version: 3.19.13
       ember-modifier:
         specifier: ^4.3.0
         version: 4.3.0(@babel/core@8.1.5)
@@ -1980,6 +1983,9 @@ packages:
 
   '@statsig/js-client@3.30.2':
     resolution: {integrity: sha512-Cjs4uzyAxt1sw44oa6qSNWuZdO11jmgrpOVBC2NajtpA55GBmAfjZ3vQdXizUffUZMRmFiEpGwxi9zmjFEG7Sw==}
+
+  '@tanstack/virtual-core@3.19.13':
+    resolution: {integrity: sha512-CyCvMm7m5JuvPW6eMPZkZBZk6diySrlUQNNRpQPiEnh2vakyghx82Hw3wW2THFUsl6xJ6uM4lSUaiA2T0oYW8w==}
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
@@ -8190,6 +8196,8 @@ snapshots:
   '@statsig/js-client@3.30.2':
     dependencies:
       '@statsig/client-core': 3.30.2
+
+  '@tanstack/virtual-core@3.19.13': {}
 
   '@tybys/wasm-util@0.10.5':
     dependencies:
