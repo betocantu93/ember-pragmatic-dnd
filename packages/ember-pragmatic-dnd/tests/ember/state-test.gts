@@ -23,7 +23,10 @@ import {
 } from '../helpers/pdnd.ts';
 
 /** Records attribute mutations on `element` (a re-registration removes and re-adds them). */
-function watchAttribute(element: Element, attribute: string): () => MutationRecord[] {
+function watchAttribute(
+  element: Element,
+  attribute: string,
+): () => MutationRecord[] {
   const observer = new MutationObserver(() => {});
   observer.observe(element, { attributes: true, attributeFilter: [attribute] });
   return () => {
@@ -56,14 +59,24 @@ module('ember | state', function (hooks) {
     assert.strictEqual(dragState.data, null);
 
     fireEvent.dragStart(element);
-    assert.strictEqual(dragState.status, 'preview', 'preview during onGenerateDragPreview');
+    assert.strictEqual(
+      dragState.status,
+      'preview',
+      'preview during onGenerateDragPreview',
+    );
     assert.true(dragState.isDragging);
     assert.deepEqual(dragState.data, { id: 'card-1' });
 
     raf.step();
-    assert.strictEqual(dragState.status, 'dragging', 'dragging after onDragStart');
+    assert.strictEqual(
+      dragState.status,
+      'dragging',
+      'dragging after onDragStart',
+    );
     await settled();
-    assert.dom(element).hasText('dragging', 'the template re-renders from tracked state');
+    assert
+      .dom(element)
+      .hasText('dragging', 'the template re-renders from tracked state');
 
     fireEvent.dragEnter(byTest('target'));
     assert.deepEqual(
@@ -88,7 +101,10 @@ module('ember | state', function (hooks) {
     const onDrop = spy();
     await render(
       <template>
-        <div data-test="draggable" {{draggable state=dragState onDragStart=onDragStart onDrop=onDrop}}></div>
+        <div
+          data-test="draggable"
+          {{draggable state=dragState onDragStart=onDragStart onDrop=onDrop}}
+        ></div>
       </template>,
     );
 
@@ -148,7 +164,10 @@ module('ember | state', function (hooks) {
     await render(
       <template>
         <div data-test="draggable" {{draggable}}></div>
-        <div data-test="target" {{dropTargetForElements getData=getData state=targetState}}></div>
+        <div
+          data-test="target"
+          {{dropTargetForElements getData=getData state=targetState}}
+        ></div>
       </template>,
     );
     const target = byTest('target');
@@ -161,7 +180,11 @@ module('ember | state', function (hooks) {
     // same values: the tracked `data` keeps its identity (no invalidation)
     fireEvent.dragOver(target);
     raf.step();
-    assert.strictEqual(targetState.data, first, 'unchanged data is not replaced');
+    assert.strictEqual(
+      targetState.data,
+      first,
+      'unchanged data is not replaced',
+    );
 
     // a value changed: replaced
     index = 1;
@@ -182,7 +205,10 @@ module('ember | state', function (hooks) {
     const getInitialData = () => ({ id: 'a' });
     await render(
       <template>
-        <div data-test="draggable" {{draggable getInitialData=getInitialData}}></div>
+        <div
+          data-test="draggable"
+          {{draggable getInitialData=getInitialData}}
+        ></div>
         <div data-test="target" {{dropTargetForElements}}></div>
       </template>,
     );
@@ -201,7 +227,10 @@ module('ember | state', function (hooks) {
       monitor.dropTargets.map((t) => t.element),
       [byTest('target')],
     );
-    assert.deepEqual(monitor.location?.current.dropTargets, monitor.dropTargets);
+    assert.deepEqual(
+      monitor.location?.current.dropTargets,
+      monitor.dropTargets,
+    );
 
     userEvent.drop(byTest('target'));
     assert.false(monitor.isDragging);
@@ -219,14 +248,23 @@ module('ember | state', function (hooks) {
     const onDrop = spy();
     await render(
       <template>
-        <div data-test="draggable" {{draggable getInitialData=live.getInitialData onDrop=onDrop}}></div>
-        <div data-test="target" {{dropTargetForElements getData=live.getData}}></div>
+        <div
+          data-test="draggable"
+          {{draggable getInitialData=live.getInitialData onDrop=onDrop}}
+        ></div>
+        <div
+          data-test="target"
+          {{dropTargetForElements getData=live.getData}}
+        ></div>
       </template>,
     );
     const element = byTest('draggable');
     const target = byTest('target');
     const draggableMutations = watchAttribute(element, 'draggable');
-    const targetMutations = watchAttribute(target, 'data-drop-target-for-element');
+    const targetMutations = watchAttribute(
+      target,
+      'data-drop-target-for-element',
+    );
 
     live.getInitialData = () => ({ version: 2 });
     live.getData = () => ({ target: 2 });
@@ -240,8 +278,16 @@ module('ember | state', function (hooks) {
       source: { data: unknown };
       location: { current: { dropTargets: { data: unknown }[] } };
     };
-    assert.deepEqual(payload.source.data, { version: 2 }, 'new getInitialData used');
-    assert.deepEqual(payload.location.current.dropTargets[0]?.data, { target: 2 }, 'new getData used');
+    assert.deepEqual(
+      payload.source.data,
+      { version: 2 },
+      'new getInitialData used',
+    );
+    assert.deepEqual(
+      payload.location.current.dropTargets[0]?.data,
+      { target: 2 },
+      'new getData used',
+    );
     assert.deepEqual(draggableMutations(), [], 'draggable not re-registered');
     assert.deepEqual(targetMutations(), [], 'drop target not re-registered');
   });
@@ -256,8 +302,14 @@ module('ember | state', function (hooks) {
     await render(
       <template>
         {{#if shown.value}}
-          <div data-test="draggable" {{draggable onGenerateDragPreview=onGenerateDragPreview}}></div>
-          <div data-test="target" {{dropTargetForElements onDragEnter=onDragEnter}}></div>
+          <div
+            data-test="draggable"
+            {{draggable onGenerateDragPreview=onGenerateDragPreview}}
+          ></div>
+          <div
+            data-test="target"
+            {{dropTargetForElements onDragEnter=onDragEnter}}
+          ></div>
         {{/if}}
         <div data-test="other" {{draggable}}></div>
       </template>,
@@ -278,7 +330,10 @@ module('ember | state', function (hooks) {
     try {
       fireEvent.dragStart(element);
       raf.step();
-      assert.false(onGenerateDragPreview.called, 'removed draggable gets no events');
+      assert.false(
+        onGenerateDragPreview.called,
+        'removed draggable gets no events',
+      );
 
       userEvent.cancel();
       userEvent.lift(byTest('other'));

@@ -9,7 +9,9 @@ import { unsafeOverflowAutoScrollForExternal as upstream } from '@atlaskit/pragm
 import { makeAutoScrollModifier } from '../../-private/auto-scroll.ts';
 
 /** Upstream's `unsafeOverflowAutoScrollForExternal()` args. */
-export type UnsafeOverflowAutoScrollForExternalArgs = Parameters<typeof upstream>[0];
+export type UnsafeOverflowAutoScrollForExternalArgs = Parameters<
+  typeof upstream
+>[0];
 
 export interface UnsafeOverflowAutoScrollForExternalSignature {
   Element: Element;
@@ -17,4 +19,6 @@ export interface UnsafeOverflowAutoScrollForExternalSignature {
 }
 
 export const unsafeOverflowAutoScrollForExternal =
-  /* @__PURE__ */ makeAutoScrollModifier<UnsafeOverflowAutoScrollForExternalSignature>(upstream);
+  /* @__PURE__ */ makeAutoScrollModifier<UnsafeOverflowAutoScrollForExternalSignature>(
+    upstream,
+  );

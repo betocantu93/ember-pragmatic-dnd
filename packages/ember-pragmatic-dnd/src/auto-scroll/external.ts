@@ -12,20 +12,31 @@ import {
   autoScrollForExternal as upstream,
   autoScrollWindowForExternal as upstreamWindow,
 } from '@atlaskit/pragmatic-drag-and-drop-auto-scroll/external';
-import { makeAutoScrollModifier, registerForOwner } from '../-private/auto-scroll.ts';
+import {
+  makeAutoScrollModifier,
+  registerForOwner,
+} from '../-private/auto-scroll.ts';
 
 /** Upstream's `autoScrollForExternal()` args. */
 export type AutoScrollForExternalArgs = Parameters<typeof upstream>[0];
 /** Upstream's `autoScrollWindowForExternal()` args. */
-export type AutoScrollWindowForExternalArgs = Parameters<typeof upstreamWindow>[0];
+export type AutoScrollWindowForExternalArgs = Parameters<
+  typeof upstreamWindow
+>[0];
 
 export interface AutoScrollForExternalSignature {
   Element: Element;
   Args: { Named: Omit<AutoScrollForExternalArgs, 'element'> };
 }
 
-export const autoScrollForExternal = /* @__PURE__ */ makeAutoScrollModifier<AutoScrollForExternalSignature>(upstream);
+export const autoScrollForExternal =
+  /* @__PURE__ */ makeAutoScrollModifier<AutoScrollForExternalSignature>(
+    upstream,
+  );
 
-export function autoScrollWindowForExternal(owner: object, args: AutoScrollWindowForExternalArgs = {}): void {
+export function autoScrollWindowForExternal(
+  owner: object,
+  args: AutoScrollWindowForExternalArgs = {},
+): void {
   registerForOwner(owner, args, upstreamWindow);
 }

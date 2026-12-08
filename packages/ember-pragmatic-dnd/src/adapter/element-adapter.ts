@@ -21,7 +21,11 @@ import type {
   ElementDragType,
   MonitorArgs,
 } from '@atlaskit/pragmatic-drag-and-drop/types';
-import type { DraggableState, DropTargetState, MonitorState } from '../state.ts';
+import type {
+  DraggableState,
+  DropTargetState,
+  MonitorState,
+} from '../state.ts';
 import { callIfFunction, liveArgs } from '../-private/live-args.ts';
 import { makeDropTargetModifier } from '../-private/drop-target-modifier.ts';
 import { monitor } from '../-private/monitor.ts';
@@ -40,7 +44,9 @@ export type {
 /** Upstream's `draggable()` args. */
 export type DraggableArgs = Parameters<typeof upstreamDraggable>[0];
 /** Upstream's `dropTargetForElements()` args. */
-export type ElementDropTargetArgs = Parameters<typeof upstreamDropTargetForElements>[0];
+export type ElementDropTargetArgs = Parameters<
+  typeof upstreamDropTargetForElements
+>[0];
 /** Upstream's `monitorForElements()` args. */
 export type ElementMonitorArgs = MonitorArgs<ElementDragType>;
 
@@ -48,7 +54,10 @@ export type ElementMonitorArgs = MonitorArgs<ElementDragType>;
  * `{{draggable}}`'s named args: upstream's `draggable()` args without `element` (the modifier's
  * element), plus `state`.
  */
-export type DraggableModifierArgs = Omit<DraggableArgs, 'element' | 'dragHandle'> & {
+export type DraggableModifierArgs = Omit<
+  DraggableArgs,
+  'element' | 'dragHandle'
+> & {
   /**
    * The part of the element that starts a drag. `null` (e.g. a ref not set yet) means no handle.
    * Read when a drag starts, so it can be set after the modifier installs.
@@ -95,19 +104,24 @@ export class draggable extends Modifier<DraggableSignature> {
     });
   }
 
-  modify(element: HTMLElement, _positional: [], named: DraggableModifierArgs): void {
+  modify(
+    element: HTMLElement,
+    _positional: [],
+    named: DraggableModifierArgs,
+  ): void {
     if (this.cleanup) return;
     const args = named as Record<string, unknown>;
     const state = () => args['state'] as DraggableState | undefined;
     type P = Parameters<NonNullable<DraggableArgs['onDragStart']>>[0];
-    const withState = (update: (s: DraggableState, p: P) => void) => (fn: unknown) => {
-      if (typeof fn !== 'function' && !args['state']) return undefined;
-      return (p: P) => {
-        const s = state();
-        if (s) update(s, p);
-        callIfFunction(fn, p);
+    const withState =
+      (update: (s: DraggableState, p: P) => void) => (fn: unknown) => {
+        if (typeof fn !== 'function' && !args['state']) return undefined;
+        return (p: P) => {
+          const s = state();
+          if (s) update(s, p);
+          callIfFunction(fn, p);
+        };
       };
-    };
     this.cleanup = upstreamDraggable(
       liveArgs<DraggableArgs>({ element }, args, DRAGGABLE_KEYS, {
         // upstream reads `args.dragHandle` while a drag starts; `null` from a not-yet-set ref
@@ -123,7 +137,10 @@ export class draggable extends Modifier<DraggableSignature> {
 }
 
 /** `{{dropTargetForElements}}`'s named args: upstream's args without `element`, plus `state`. */
-export type ElementDropTargetModifierArgs = Omit<ElementDropTargetArgs, 'element'> & {
+export type ElementDropTargetModifierArgs = Omit<
+  ElementDropTargetArgs,
+  'element'
+> & {
   /** Kept current while this target is dragged over. */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   state?: DropTargetState<any, ElementDragType>;
@@ -138,9 +155,10 @@ export interface DropTargetForElementsSignature {
  * Makes the element a drop target for draggable elements: upstream
  * `dropTargetForElements({ element, ...args })` for the element's lifetime.
  */
-export const dropTargetForElements = /* @__PURE__ */ makeDropTargetModifier<DropTargetForElementsSignature>(
-  upstreamDropTargetForElements,
-);
+export const dropTargetForElements =
+  /* @__PURE__ */ makeDropTargetModifier<DropTargetForElementsSignature>(
+    upstreamDropTargetForElements,
+  );
 
 /**
  * Registers an element monitor that lives as long as `owner` (usually `this`, a component):

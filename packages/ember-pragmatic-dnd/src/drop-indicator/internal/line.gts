@@ -26,7 +26,8 @@ const orientationStyles: Record<Orientation, string> = {
   horizontal:
     'height: var(--stroke-width); inset-inline-start: var(--line-main-axis-start); inset-inline-end: 0;',
   // For now, vertical lines will always have the terminal on the top.
-  vertical: 'width: var(--stroke-width); top: var(--line-main-axis-start); bottom: 0;',
+  vertical:
+    'width: var(--stroke-width); top: var(--line-main-axis-start); bottom: 0;',
 };
 
 const edgeStyles: Record<Edge, string> = {
@@ -51,12 +52,15 @@ const terminalEdgeStyles: Record<Edge, string> = {
   left: 'left: var(--terminal-cross-axis-offset);',
 };
 
-const lineStartFrom: { [TKey in LineType]: (args: { indent: string }) => string } = {
+const lineStartFrom: {
+  [TKey in LineType]: (args: { indent: string }) => string;
+} = {
   // - half the terminal bleeding out the containing element
   // - half the terminal inside the containing element (we need to position the line next to this)
   terminal: ({ indent }) => `calc(var(--terminal-radius) + ${indent})`,
   // The full terminal is inside the containing element (we need to position the line next to this)
-  'terminal-no-bleed': ({ indent }) => `calc(var(--terminal-diameter) + ${indent})`,
+  'terminal-no-bleed': ({ indent }) =>
+    `calc(var(--terminal-diameter) + ${indent})`,
   // No terminal to worry about, line should take up all the space
   'no-terminal': ({ indent }) => indent,
 };

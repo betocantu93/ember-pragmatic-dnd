@@ -7,6 +7,11 @@ const dedicatedStrokeColors: { [TKey in Appearance]: CSSColor } = {
   warning: token('color.border.dropindicator.warning'),
 };
 
-export function getStrokeColor(appearance: Appearance, colors: Colors): CSSColor {
-  return colors === 'dedicated' ? dedicatedStrokeColors[appearance] : presetStrokeColors[appearance];
+export function getStrokeColor(
+  appearance: Appearance,
+  colors: Colors,
+): CSSColor {
+  return colors === 'dedicated'
+    ? dedicatedStrokeColors[appearance]
+    : presetStrokeColors[appearance];
 }

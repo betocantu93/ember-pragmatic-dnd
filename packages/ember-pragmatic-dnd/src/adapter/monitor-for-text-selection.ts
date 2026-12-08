@@ -15,5 +15,5 @@ export function monitorForTextSelection(
   owner: object,
   args: TextSelectionMonitorArgs = {},
 ): MonitorState<TextSelectionDragType> {
-  return monitor<TextSelectionDragType>(owner, args, upstream as never);
+  return monitor<TextSelectionDragType>(owner, args, upstream);
 }

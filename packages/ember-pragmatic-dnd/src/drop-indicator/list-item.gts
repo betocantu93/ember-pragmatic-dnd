@@ -6,7 +6,10 @@ import type { DropIndicatorSignature as LineSignature } from './box.gts';
 import type { Colors } from './types.ts';
 
 // exporting the type for consumption ease
-export type { Instruction, Operation } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
+export type {
+  Instruction,
+  Operation,
+} from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 
 const axisLookup = {
   vertical: { start: 'top', end: 'bottom' },
@@ -23,9 +26,12 @@ export interface DropIndicatorSignature {
   };
 }
 
-const appearance = (instruction: Instruction) => (instruction.blocked ? 'warning' : 'default');
-const isOperation = (instruction: Instruction, operation: Instruction['operation']) =>
-  instruction.operation === operation;
+const appearance = (instruction: Instruction) =>
+  instruction.blocked ? 'warning' : 'default';
+const isOperation = (
+  instruction: Instruction,
+  operation: Instruction['operation'],
+) => instruction.operation === operation;
 const start = (instruction: Instruction) => axisLookup[instruction.axis].start;
 const end = (instruction: Instruction) => axisLookup[instruction.axis].end;
 

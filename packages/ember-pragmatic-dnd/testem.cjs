@@ -12,7 +12,9 @@ if (typeof module !== 'undefined') {
     launch_in_dev: ['Chrome'],
     browser_start_timeout: 120,
     // e.g. CHROME_BIN=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome on machines without Chrome on PATH
-    ...(process.env.CHROME_BIN ? { browser_paths: { Chrome: process.env.CHROME_BIN } } : {}),
+    ...(process.env.CHROME_BIN
+      ? { browser_paths: { Chrome: process.env.CHROME_BIN } }
+      : {}),
     browser_args: {
       Chrome: {
         ci: [

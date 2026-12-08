@@ -83,7 +83,10 @@ module('upstream | element/drop-target/data-collection', function (hooks) {
         >
           <div
             data-test="draggable"
-            {{draggable onDragStart=(push "draggable:start") onDrag=(push "draggable:drag")}}
+            {{draggable
+              onDragStart=(push "draggable:start")
+              onDrag=(push "draggable:drag")
+            }}
           ></div>
         </div>
       </template>,

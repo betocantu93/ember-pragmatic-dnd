@@ -67,7 +67,11 @@ module('upstream | element/drop-target/guardrails', function (hooks) {
 
   // this can mess with detecting when entering / leaving an iframe
   test('should warn if registering an iframe element as a drop target', async function (assert) {
-    await render(<template><iframe title="frame" {{dropTargetForElements}}></iframe></template>);
+    await render(
+      <template>
+        <iframe title="frame" {{dropTargetForElements}}></iframe>
+      </template>,
+    );
 
     assert.true(warn.spy.called);
   });

@@ -93,6 +93,11 @@ export default defineConfig([
       'import-x/extensions': ['error', 'always', { ignorePackages: true }],
     },
   },
+  {
+    // `tabindex={{this.tabIndex}}` is 0 or nothing (Safari focus fix, as upstream), never positive.
+    files: ['src/accessibility/-base.gts'],
+    rules: { 'ember/template-no-positive-tabindex': 'off' },
+  },
   /**
    * CJS node files
    */

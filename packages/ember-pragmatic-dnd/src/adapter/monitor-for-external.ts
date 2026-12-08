@@ -15,5 +15,5 @@ export function monitorForExternal(
   owner: object,
   args: ExternalMonitorArgs = {},
 ): MonitorState<ExternalDragType> {
-  return monitor<ExternalDragType>(owner, args, upstream as never);
+  return monitor<ExternalDragType>(owner, args, upstream);
 }

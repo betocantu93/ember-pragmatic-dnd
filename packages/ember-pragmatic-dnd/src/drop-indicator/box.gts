@@ -40,7 +40,10 @@ export interface DropIndicatorSignature {
   };
 }
 
-function stroke(appearance: Appearance = 'default', colors: Colors = 'standard') {
+function stroke(
+  appearance: Appearance = 'default',
+  colors: Colors = 'standard',
+) {
   return getStrokeColor(appearance, colors);
 }
 

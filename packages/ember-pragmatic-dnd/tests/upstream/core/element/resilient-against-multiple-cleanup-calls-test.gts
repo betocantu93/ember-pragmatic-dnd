@@ -22,97 +22,104 @@ class Registrations {
 
 const and = (a: unknown, b: unknown) => Boolean(a) && Boolean(b);
 
-module('upstream | element/resilient-against-multiple-cleanup-calls', function (hooks) {
-  setupRenderingTest(hooks);
-  setupPdnd(hooks);
+module(
+  'upstream | element/resilient-against-multiple-cleanup-calls',
+  function (hooks) {
+    setupRenderingTest(hooks);
+    setupPdnd(hooks);
 
-  test('calling cleanup multiple times for a draggable should not affect other draggables', async function (assert) {
-    const ordered: string[] = [];
-    const push = (value: string) => () => ordered.push(value);
-    const r = new Registrations();
+    test('calling cleanup multiple times for a draggable should not affect other draggables', async function (assert) {
+      const ordered: string[] = [];
+      const push = (value: string) => () => ordered.push(value);
+      const r = new Registrations();
 
-    await render(
-      <template>
-        {{#if r.renderA}}
+      await render(
+        <template>
+          {{#if r.renderA}}
+            <div
+              data-test="A"
+              {{(if r.a (modifier draggable onDragStart=(push "a:start")))}}
+            ></div>
+          {{/if}}
+          <div data-test="B" {{draggable onDragStart=(push "b:start")}}></div>
+        </template>,
+      );
+      const A = byTest('A');
+      const B = byTest('B');
+
+      userEvent.lift(A);
+      userEvent.drop(A);
+
+      assert.deepEqual(ordered, ['a:start']);
+      ordered.length = 0;
+
+      // Ember: `cleanupA()` is removing A's `{{draggable}}`
+      r.a = false;
+      await settled();
+
+      userEvent.lift(A);
+      userEvent.drop(A);
+
+      // No longer listening to drag events for A
+      assert.deepEqual(ordered, []);
+
+      // Call cleanup function for A again
+      // Ember: removing A's element as well (its draggable is already torn down)
+      r.renderA = false;
+      await settled();
+
+      userEvent.lift(B);
+      userEvent.drop(B);
+
+      // Should still be listening to drag events for B
+      assert.deepEqual(ordered, ['b:start']);
+    });
+
+    test('calling cleanup multiple times for a drop target registration should not affect other registrations for that element', async function (assert) {
+      const r = new Registrations();
+
+      await render(
+        <template>
           <div
-            data-test="A"
-            {{(if r.a (modifier draggable onDragStart=(push "a:start")))}}
+            data-test="dropTarget"
+            {{(if (and r.first r.revision) (modifier dropTargetForElements))}}
+            {{(if r.second (modifier dropTargetForElements))}}
           ></div>
-        {{/if}}
-        <div data-test="B" {{draggable onDragStart=(push "b:start")}}></div>
-      </template>,
-    );
-    const A = byTest('A');
-    const B = byTest('B');
+        </template>,
+      );
+      const dropTarget = byTest('dropTarget');
 
-    userEvent.lift(A);
-    userEvent.drop(A);
+      assert.dom(dropTarget).hasAttribute('data-drop-target-for-element');
 
-    assert.deepEqual(ordered, ['a:start']);
-    ordered.length = 0;
+      // Ember: `cleanup1()` is removing the first `{{dropTargetForElements}}`
+      r.first = false;
+      await settled();
 
-    // Ember: `cleanupA()` is removing A's `{{draggable}}`
-    r.a = false;
-    await settled();
+      assert
+        .dom(dropTarget)
+        .doesNotHaveAttribute('data-drop-target-for-element');
 
-    userEvent.lift(A);
-    userEvent.drop(A);
+      // Create a separate drop target registration for the same element
+      r.second = true;
+      await settled();
 
-    // No longer listening to drag events for A
-    assert.deepEqual(ordered, []);
+      assert.dom(dropTarget).hasAttribute('data-drop-target-for-element');
 
-    // Call cleanup function for A again
-    // Ember: removing A's element as well (its draggable is already torn down)
-    r.renderA = false;
-    await settled();
+      // Call the cleanup function for the first drop target registration of the element
+      // Ember: re-rendering the first registration's (still false) condition
+      r.revision = 2;
+      await settled();
 
-    userEvent.lift(B);
-    userEvent.drop(B);
+      // The drop target registration should still be active
+      assert.dom(dropTarget).hasAttribute('data-drop-target-for-element');
 
-    // Should still be listening to drag events for B
-    assert.deepEqual(ordered, ['b:start']);
-  });
+      // Ember: `cleanup2()` is removing the second `{{dropTargetForElements}}`
+      r.second = false;
+      await settled();
 
-  test('calling cleanup multiple times for a drop target registration should not affect other registrations for that element', async function (assert) {
-    const r = new Registrations();
-
-    await render(
-      <template>
-        <div
-          data-test="dropTarget"
-          {{(if (and r.first r.revision) (modifier dropTargetForElements))}}
-          {{(if r.second (modifier dropTargetForElements))}}
-        ></div>
-      </template>,
-    );
-    const dropTarget = byTest('dropTarget');
-
-    assert.dom(dropTarget).hasAttribute('data-drop-target-for-element');
-
-    // Ember: `cleanup1()` is removing the first `{{dropTargetForElements}}`
-    r.first = false;
-    await settled();
-
-    assert.dom(dropTarget).doesNotHaveAttribute('data-drop-target-for-element');
-
-    // Create a separate drop target registration for the same element
-    r.second = true;
-    await settled();
-
-    assert.dom(dropTarget).hasAttribute('data-drop-target-for-element');
-
-    // Call the cleanup function for the first drop target registration of the element
-    // Ember: re-rendering the first registration's (still false) condition
-    r.revision = 2;
-    await settled();
-
-    // The drop target registration should still be active
-    assert.dom(dropTarget).hasAttribute('data-drop-target-for-element');
-
-    // Ember: `cleanup2()` is removing the second `{{dropTargetForElements}}`
-    r.second = false;
-    await settled();
-
-    assert.dom(dropTarget).doesNotHaveAttribute('data-drop-target-for-element');
-  });
-});
+      assert
+        .dom(dropTarget)
+        .doesNotHaveAttribute('data-drop-target-for-element');
+    });
+  },
+);

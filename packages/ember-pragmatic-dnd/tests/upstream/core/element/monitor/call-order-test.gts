@@ -5,7 +5,12 @@ import { setupRenderingTest } from 'ember-qunit';
 import { render, settled } from '@ember/test-helpers';
 import { destroy } from '@ember/destroyable';
 import { draggable, monitorForElements } from '#src/index.ts';
-import { byTest, fireEvent, setupPdnd, testOwner } from '../../../../helpers/pdnd.ts';
+import {
+  byTest,
+  fireEvent,
+  setupPdnd,
+  testOwner,
+} from '../../../../helpers/pdnd.ts';
 
 module('upstream | element/monitor/call-order', function (hooks) {
   setupRenderingTest(hooks);
@@ -14,7 +19,11 @@ module('upstream | element/monitor/call-order', function (hooks) {
   test('should call monitors in order in which they where bound', async function (assert) {
     const ordered: string[] = [];
 
-    await render(<template><div data-test="draggable" {{draggable}}></div></template>);
+    await render(
+      <template>
+        <div data-test="draggable" {{draggable}}></div>
+      </template>,
+    );
     monitorForElements(testOwner(), {
       onGenerateDragPreview: () => ordered.push('monitor1'),
     });
@@ -33,7 +42,11 @@ module('upstream | element/monitor/call-order', function (hooks) {
 
   test('should monitors in latest bind order', async function (assert) {
     const ordered: string[] = [];
-    await render(<template><div data-test="draggable" {{draggable}}></div></template>);
+    await render(
+      <template>
+        <div data-test="draggable" {{draggable}}></div>
+      </template>,
+    );
     const owner1 = testOwner();
     monitorForElements(owner1, {
       onGenerateDragPreview: () => ordered.push('monitor1'),

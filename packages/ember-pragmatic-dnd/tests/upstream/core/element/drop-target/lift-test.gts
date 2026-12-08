@@ -5,7 +5,10 @@ import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
 import { draggable, dropTargetForElements } from '#src/index.ts';
 import type { ElementDropTargetEventPayloadMap } from '#src/index.ts';
-import type { DropTargetRecord, Input } from '@atlaskit/pragmatic-drag-and-drop/types';
+import type {
+  DropTargetRecord,
+  Input,
+} from '@atlaskit/pragmatic-drag-and-drop/types';
 import {
   anyFunction,
   byTest,
@@ -45,7 +48,10 @@ module('upstream | element/drop-target/lift', function (hooks) {
             getDropEffect=move
           }}
         >
-          <div data-test="element" {{draggable getInitialData=getInitialData}}></div>
+          <div
+            data-test="element"
+            {{draggable getInitialData=getInitialData}}
+          ></div>
         </div>
       </template>,
     );
@@ -105,11 +111,17 @@ module('upstream | element/drop-target/lift', function (hooks) {
       <template>
         <div
           data-test="dropTarget"
-          {{dropTargetForElements getData=getData onGenerateDragPreview=onGenerateDragPreview}}
+          {{dropTargetForElements
+            getData=getData
+            onGenerateDragPreview=onGenerateDragPreview
+          }}
         >
           <div
             data-test="element"
-            {{draggable dragHandle=handle.current getInitialData=getInitialData}}
+            {{draggable
+              dragHandle=handle.current
+              getInitialData=getInitialData
+            }}
           >
             <div data-test="dragHandle" {{ref handle}}></div>
           </div>
@@ -225,7 +237,9 @@ module('upstream | element/drop-target/lift', function (hooks) {
     await render(
       <template>
         <div data-test="element" {{draggable}}></div>
-        <div {{dropTargetForElements onGenerateDragPreview=onGenerateDragPreview}}></div>
+        <div
+          {{dropTargetForElements onGenerateDragPreview=onGenerateDragPreview}}
+        ></div>
       </template>,
     );
 
@@ -261,7 +275,10 @@ module('upstream | element/drop-target/lift', function (hooks) {
               onDragStart=parentOnDragStart
             }}
           >
-            <div data-test="element" {{draggable getInitialData=draggableData}}></div>
+            <div
+              data-test="element"
+              {{draggable getInitialData=draggableData}}
+            ></div>
           </div>
         </div>
       </template>,

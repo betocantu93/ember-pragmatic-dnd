@@ -67,3 +67,16 @@
   padding: var(--ds-space-100);
   border-radius: 3px;
 }
+
+/* tree-legacy only */
+.tree-legacy-item__inner { --grid: 8px; padding: var(--grid); padding-right: 40px; }
+.tree-legacy-item__inner.is-parent-of-instruction { background: var(--ds-background-selected-hovered); }
+.tree-legacy-item__debug {
+  position: absolute;
+  right: var(--grid);
+  bottom: 0;
+  /* Use the smallest design-system body font so the debug label is legible
+     enough to satisfy the axe `color-contrast` rule. */
+  font: var(--ds-font-body-small);
+}
+.tree-legacy-item-preview { --grid: 8px; padding: var(--grid); }

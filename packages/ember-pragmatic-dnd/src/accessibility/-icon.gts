@@ -9,7 +9,11 @@ const spaciousStyle = htmlSafe('padding: var(--ds-space-050, 4px)');
  * button's accessible name (`role="img"` + `aria-label`), as upstream.
  */
 const DragHandleVerticalIcon: TOC<{
-  Args: { label: string; size?: 'small' | 'medium'; spacing?: 'none' | 'spacious' };
+  Args: {
+    label: string;
+    size?: 'small' | 'medium';
+    spacing?: 'none' | 'spacious';
+  };
 }> = <template>
   <span
     data-pdnd-drag-handle-icon

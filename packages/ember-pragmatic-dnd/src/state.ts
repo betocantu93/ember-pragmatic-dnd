@@ -31,7 +31,9 @@ export type DraggableStatus = 'idle' | 'preview' | 'dragging';
  * Fields change on lifecycle events only (preview, start, drop target change, drop), never per
  * pointer move, so a big list re-renders nothing while a drag moves within one target.
  */
-export class DraggableState<TData extends Record<string, unknown> = Record<string, unknown>> {
+export class DraggableState<
+  TData extends Record<string, unknown> = Record<string, unknown>,
+> {
   @tracked status: DraggableStatus = 'idle';
   /** The data from `getInitialData()`, while this element is being dragged. */
   @tracked data: TData | null = null;
@@ -84,7 +86,10 @@ export class DraggableState<TData extends Record<string, unknown> = Record<strin
  * refreshed on enter and, while dragging over, only when a value in it changed.
  */
 export class DropTargetState<
-  TData extends Record<string | symbol, unknown> = Record<string | symbol, unknown>,
+  TData extends Record<string | symbol, unknown> = Record<
+    string | symbol,
+    unknown
+  >,
   DragType extends AllDragTypes = ElementDragType,
 > {
   /** The user is dragging over this drop target (or one of its children). */
@@ -99,7 +104,9 @@ export class DropTargetState<
   @tracked dropEffect: DropTargetRecord['dropEffect'] | null = null;
 
   /** @internal */
-  _update(payload: BaseEventPayload<DragType> & { self: DropTargetRecord }): void {
+  _update(
+    payload: BaseEventPayload<DragType> & { self: DropTargetRecord },
+  ): void {
     const { self, source, location } = payload;
     if (!this.isDraggedOver) this.isDraggedOver = true;
     if (this.source !== source) this.source = source;

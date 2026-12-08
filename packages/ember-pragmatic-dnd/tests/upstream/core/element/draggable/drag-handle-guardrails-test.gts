@@ -53,11 +53,19 @@ module('upstream | element/draggable/drag-handle-guardrails', function (hooks) {
     // No parent/child relationship between dragHandle and element
     const dragHandle = document.createElement('div');
     const onGenerateDragPreview = spy();
-    const cleanups = [appendToBody(dragHandle), setElementFromPoint(dragHandle)];
+    const cleanups = [
+      appendToBody(dragHandle),
+      setElementFromPoint(dragHandle),
+    ];
     try {
       await render(
         <template>
-          <div {{draggable dragHandle=dragHandle onGenerateDragPreview=onGenerateDragPreview}}></div>
+          <div
+            {{draggable
+              dragHandle=dragHandle
+              onGenerateDragPreview=onGenerateDragPreview
+            }}
+          ></div>
         </template>,
       );
 

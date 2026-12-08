@@ -12,7 +12,10 @@ import { makeDropTargetModifier } from '../-private/drop-target-modifier.ts';
 export type ExternalDropTargetArgs = Parameters<typeof upstream>[0];
 
 /** `{{dropTargetForExternal}}`'s named args: upstream's args without `element`, plus `state`. */
-export type ExternalDropTargetModifierArgs = Omit<ExternalDropTargetArgs, 'element'> & {
+export type ExternalDropTargetModifierArgs = Omit<
+  ExternalDropTargetArgs,
+  'element'
+> & {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   state?: DropTargetState<any, ExternalDragType>;
 };
@@ -23,7 +26,15 @@ export interface DropTargetForExternalSignature {
 }
 
 // External drags have no `onGenerateDragPreview` (the preview belongs to another window or app).
-export const dropTargetForExternal = /* @__PURE__ */ makeDropTargetModifier<DropTargetForExternalSignature>(
-  upstream,
-  ['onDragStart', 'onDrag', 'onDropTargetChange', 'onDrop', 'onDragEnter', 'onDragLeave'],
-);
+export const dropTargetForExternal =
+  /* @__PURE__ */ makeDropTargetModifier<DropTargetForExternalSignature>(
+    upstream,
+    [
+      'onDragStart',
+      'onDrag',
+      'onDropTargetChange',
+      'onDrop',
+      'onDragEnter',
+      'onDragLeave',
+    ],
+  );

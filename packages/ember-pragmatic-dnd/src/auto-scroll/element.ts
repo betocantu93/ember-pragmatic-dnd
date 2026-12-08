@@ -12,20 +12,31 @@ import {
   autoScrollForElements as upstream,
   autoScrollWindowForElements as upstreamWindow,
 } from '@atlaskit/pragmatic-drag-and-drop-auto-scroll/element';
-import { makeAutoScrollModifier, registerForOwner } from '../-private/auto-scroll.ts';
+import {
+  makeAutoScrollModifier,
+  registerForOwner,
+} from '../-private/auto-scroll.ts';
 
 /** Upstream's `autoScrollForElements()` args. */
 export type AutoScrollForElementsArgs = Parameters<typeof upstream>[0];
 /** Upstream's `autoScrollWindowForElements()` args. */
-export type AutoScrollWindowForElementsArgs = Parameters<typeof upstreamWindow>[0];
+export type AutoScrollWindowForElementsArgs = Parameters<
+  typeof upstreamWindow
+>[0];
 
 export interface AutoScrollForElementsSignature {
   Element: Element;
   Args: { Named: Omit<AutoScrollForElementsArgs, 'element'> };
 }
 
-export const autoScrollForElements = /* @__PURE__ */ makeAutoScrollModifier<AutoScrollForElementsSignature>(upstream);
+export const autoScrollForElements =
+  /* @__PURE__ */ makeAutoScrollModifier<AutoScrollForElementsSignature>(
+    upstream,
+  );
 
-export function autoScrollWindowForElements(owner: object, args: AutoScrollWindowForElementsArgs = {}): void {
+export function autoScrollWindowForElements(
+  owner: object,
+  args: AutoScrollWindowForElementsArgs = {},
+): void {
   registerForOwner(owner, args, upstreamWindow);
 }

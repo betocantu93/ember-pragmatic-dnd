@@ -13,7 +13,14 @@ import { tracked } from '@glimmer/tracking';
 import type { TOC } from '@ember/component/template-only';
 import { draggable, dropTargetForElements } from '#src/index.ts';
 import type { ElementDropTargetEventPayloadMap } from '#src/index.ts';
-import { byTest, fireEvent, raf, setupPdnd, spy, userEvent } from '../../../../helpers/pdnd.ts';
+import {
+  byTest,
+  fireEvent,
+  raf,
+  setupPdnd,
+  spy,
+  userEvent,
+} from '../../../../helpers/pdnd.ts';
 
 let ordered: string[] = [];
 const record = (value: string) => () => ordered.push(value);
@@ -21,7 +28,8 @@ const yes = () => true;
 const no = () => false;
 const isMounted = (unmounted?: boolean) => !unmounted;
 
-type Payload<K extends keyof ElementDropTargetEventPayloadMap> = ElementDropTargetEventPayloadMap[K];
+type Payload<K extends keyof ElementDropTargetEventPayloadMap> =
+  ElementDropTargetEventPayloadMap[K];
 
 const Target: TOC<{
   Element: HTMLDivElement;
@@ -46,7 +54,9 @@ const Target: TOC<{
         getIsSticky=@getIsSticky
         canDrop=@canDrop
         getData=@getData
-        onDragStart=(if @onDragStart @onDragStart (record (concat @name ":start")))
+        onDragStart=(if
+          @onDragStart @onDragStart (record (concat @name ":start"))
+        )
         onDrag=@onDrag
         onDropTargetChange=(record (concat @name ":update"))
         onDragLeave=(record (concat @name ":leave"))
@@ -59,7 +69,10 @@ const Target: TOC<{
 const Draggable = <template>
   <div
     data-test="draggable"
-    {{draggable onDragStart=(record "draggable:start") onDropTargetChange=(record "draggable:update")}}
+    {{draggable
+      onDragStart=(record "draggable:start")
+      onDropTargetChange=(record "draggable:update")
+    }}
   ></div>
 </template>;
 
@@ -121,7 +134,12 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
     );
 
     userEvent.lift(byTest('draggable'));
-    assert.deepEqual(ordered, ['draggable:start', 'c:start', 'b:start', 'a:start']);
+    assert.deepEqual(ordered, [
+      'draggable:start',
+      'c:start',
+      'b:start',
+      'a:start',
+    ]);
     ordered.length = 0;
 
     fireEvent.dragEnter(document.body);
@@ -150,7 +168,13 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
 
     fireEvent.dragEnter(byTest('b'));
 
-    assert.deepEqual(ordered, ['draggable:update', 'a:update', 'a:leave', 'b:update', 'b:enter']);
+    assert.deepEqual(ordered, [
+      'draggable:update',
+      'a:update',
+      'a:leave',
+      'b:update',
+      'b:enter',
+    ]);
   });
 
   test('[B(sticky), A] -> [A] = [B, A]', async function (assert) {
@@ -186,7 +210,12 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
 
     fireEvent.dragEnter(byTest('a'));
 
-    assert.deepEqual(ordered, ['draggable:update', 'b:update', 'b:leave', 'a:update']);
+    assert.deepEqual(ordered, [
+      'draggable:update',
+      'b:update',
+      'b:leave',
+      'a:update',
+    ]);
   });
 
   test('[B(sticky), A] -> [X] = [X]', async function (assert) {
@@ -232,7 +261,13 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
 
     fireEvent.dragEnter(document.body);
 
-    assert.deepEqual(ordered, ['draggable:update', 'b:update', 'b:leave', 'a:update', 'a:leave']);
+    assert.deepEqual(ordered, [
+      'draggable:update',
+      'b:update',
+      'b:leave',
+      'a:update',
+      'a:leave',
+    ]);
   });
 
   test('[B(sticky), A(sticky)] -> [X] = [X]', async function (assert) {
@@ -302,7 +337,12 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
 
     fireEvent.dragEnter(document.body);
 
-    assert.deepEqual(ordered, ['draggable:update', 'b:update', 'b:leave', 'a:update']);
+    assert.deepEqual(ordered, [
+      'draggable:update',
+      'b:update',
+      'b:leave',
+      'a:update',
+    ]);
   });
 
   test('[B(sticky), A(sticky)] -> [] (+ A not sticky) => []', async function (assert) {
@@ -325,7 +365,13 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
 
     fireEvent.dragEnter(document.body);
 
-    assert.deepEqual(ordered, ['draggable:update', 'b:update', 'b:leave', 'a:update', 'a:leave']);
+    assert.deepEqual(ordered, [
+      'draggable:update',
+      'b:update',
+      'b:leave',
+      'a:update',
+      'a:leave',
+    ]);
   });
 
   test('A(sticky) -> [] (+ A cannot drop) => []', async function (assert) {
@@ -333,7 +379,8 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
     const canDrop = () => canDropOnA;
     await render(
       <template>
-        <Target @name="a" @canDrop={{canDrop}} @getIsSticky={{yes}}><Draggable /></Target>
+        <Target @name="a" @canDrop={{canDrop}} @getIsSticky={{yes}}><Draggable
+          /></Target>
       </template>,
     );
 
@@ -353,7 +400,8 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
     await render(
       <template>
         <Target @name="a" @getIsSticky={{yes}}>
-          <Target @name="b" @getIsSticky={{yes}} @canDrop={{canDrop}}><Draggable /></Target>
+          <Target @name="b" @getIsSticky={{yes}} @canDrop={{canDrop}}><Draggable
+            /></Target>
         </Target>
       </template>,
     );
@@ -367,7 +415,12 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
 
     fireEvent.dragEnter(document.body);
 
-    assert.deepEqual(ordered, ['draggable:update', 'b:update', 'b:leave', 'a:update']);
+    assert.deepEqual(ordered, [
+      'draggable:update',
+      'b:update',
+      'b:leave',
+      'a:update',
+    ]);
   });
 
   test('[B(sticky), A(sticky)] -> [] (+ A cannot drop) => []', async function (assert) {
@@ -390,7 +443,13 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
 
     fireEvent.dragEnter(document.body);
 
-    assert.deepEqual(ordered, ['draggable:update', 'b:update', 'b:leave', 'a:update', 'a:leave']);
+    assert.deepEqual(ordered, [
+      'draggable:update',
+      'b:update',
+      'b:leave',
+      'a:update',
+      'a:leave',
+    ]);
   });
 
   // Ember: upstream calls the drop target's cleanup mid-drag while its element stays in the
@@ -400,7 +459,11 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
     const a = new Mounted();
     await render(
       <template>
-        <Target @name="a" @getIsSticky={{yes}} @unmounted={{a.unmounted}}><Draggable /></Target>
+        <Target
+          @name="a"
+          @getIsSticky={{yes}}
+          @unmounted={{a.unmounted}}
+        ><Draggable /></Target>
       </template>,
     );
 
@@ -424,7 +487,11 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
     await render(
       <template>
         <Target @name="a" @getIsSticky={{yes}}>
-          <Target @name="b" @getIsSticky={{yes}} @unmounted={{b.unmounted}}><Draggable /></Target>
+          <Target
+            @name="b"
+            @getIsSticky={{yes}}
+            @unmounted={{b.unmounted}}
+          ><Draggable /></Target>
         </Target>
       </template>,
     );
@@ -473,7 +540,8 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
     };
     await render(
       <template>
-        <Target @name="a" @getIsSticky={{yes}} @getData={{getData}}><Draggable /></Target>
+        <Target @name="a" @getIsSticky={{yes}} @getData={{getData}}><Draggable
+          /></Target>
       </template>,
     );
 
@@ -490,12 +558,21 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
 
   test('should ensure drop target record has `isActiveDueToStickiness` set correctly', async function (assert) {
     const onDragStart = (args: Payload<'onDragStart'>) =>
-      ordered.push(`a:start[isActiveDueToStickiness=${args.self.isActiveDueToStickiness}]`);
+      ordered.push(
+        `a:start[isActiveDueToStickiness=${args.self.isActiveDueToStickiness}]`,
+      );
     const onDrag = (args: Payload<'onDrag'>) =>
-      ordered.push(`a:drag[isActiveDueToStickiness=${args.self.isActiveDueToStickiness}]`);
+      ordered.push(
+        `a:drag[isActiveDueToStickiness=${args.self.isActiveDueToStickiness}]`,
+      );
     await render(
       <template>
-        <Target @name="a" @getIsSticky={{yes}} @onDragStart={{onDragStart}} @onDrag={{onDrag}}>
+        <Target
+          @name="a"
+          @getIsSticky={{yes}}
+          @onDragStart={{onDragStart}}
+          @onDrag={{onDrag}}
+        >
           <Draggable />
         </Target>
       </template>,
@@ -503,7 +580,10 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
     const A = byTest('a');
 
     userEvent.lift(byTest('draggable'));
-    assert.deepEqual(ordered, ['draggable:start', 'a:start[isActiveDueToStickiness=false]']);
+    assert.deepEqual(ordered, [
+      'draggable:start',
+      'a:start[isActiveDueToStickiness=false]',
+    ]);
     ordered.length = 0;
 
     // leaving A
@@ -534,7 +614,11 @@ module('upstream | element/drop-target/stickiness', function (hooks) {
     const getIsASticky = spy(() => true);
     await render(
       <template>
-        <Target @name="a" @getIsSticky={{getIsASticky}} @onDrag={{record "a:drag"}}>
+        <Target
+          @name="a"
+          @getIsSticky={{getIsASticky}}
+          @onDrag={{record "a:drag"}}
+        >
           <Draggable />
         </Target>
         <Target @name="b" @onDrag={{record "b:drag"}} />

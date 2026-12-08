@@ -27,7 +27,10 @@ module('upstream | element/draggable/custom-drag-preview', function (hooks) {
       <template>
         <div
           data-test="element"
-          {{draggable onGenerateDragPreview=onGenerateDragPreview onDragStart=onDragStart}}
+          {{draggable
+            onGenerateDragPreview=onGenerateDragPreview
+            onDragStart=onDragStart
+          }}
         ></div>
       </template>,
     );
@@ -76,7 +79,10 @@ module('upstream | element/draggable/custom-drag-preview', function (hooks) {
         <template>
           <div
             data-test="element"
-            {{draggable onGenerateDragPreview=onGenerateDragPreview onDragStart=onDragStart}}
+            {{draggable
+              onGenerateDragPreview=onGenerateDragPreview
+              onDragStart=onDragStart
+            }}
           ></div>
         </template>,
       );

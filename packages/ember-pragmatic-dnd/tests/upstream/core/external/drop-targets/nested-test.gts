@@ -5,7 +5,13 @@ import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
 import { dropTargetForExternal } from '#src/adapter/drop-target-for-external.ts';
 import { monitorForExternal } from '#src/adapter/monitor-for-external.ts';
-import { byTest, fireEvent, nativeDrag, setupPdnd, testOwner } from '../../../../helpers/pdnd.ts';
+import {
+  byTest,
+  fireEvent,
+  nativeDrag,
+  setupPdnd,
+  testOwner,
+} from '../../../../helpers/pdnd.ts';
 
 module('upstream | external/drop-targets/nested', function (hooks) {
   setupRenderingTest(hooks);
@@ -53,11 +59,22 @@ module('upstream | external/drop-targets/nested', function (hooks) {
 
     fireEvent.dragOver(byTest('B'));
 
-    assert.deepEqual(ordered, ['b:change', 'b:enter', 'a:change', 'a:enter', 'monitor:change']);
+    assert.deepEqual(ordered, [
+      'b:change',
+      'b:enter',
+      'a:change',
+      'a:enter',
+      'monitor:change',
+    ]);
     ordered.length = 0;
 
     fireEvent.dragOver(byTest('A'));
 
-    assert.deepEqual(ordered, ['b:change', 'b:leave', 'a:change', 'monitor:change']);
+    assert.deepEqual(ordered, [
+      'b:change',
+      'b:leave',
+      'a:change',
+      'monitor:change',
+    ]);
   });
 });

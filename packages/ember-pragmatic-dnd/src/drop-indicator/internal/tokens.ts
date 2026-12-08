@@ -11,7 +11,8 @@ const tokens = {
   'color.border.selected': 'var(--ds-border-selected, #1868DB)',
   'color.border.warning': 'var(--ds-border-warning, #E06C00)',
   'color.border.dropindicator': 'var(--ds-border-dropindicator, #357DE8)',
-  'color.border.dropindicator.warning': 'var(--ds-border-dropindicator-warning, #E06C00)',
+  'color.border.dropindicator.warning':
+    'var(--ds-border-dropindicator-warning, #E06C00)',
   'border.width.selected': 'var(--ds-border-width-selected, 0.125rem)',
   'color.background.information': 'var(--ds-background-information, #E9F2FE)',
   'color.background.droptarget': 'var(--ds-background-droptarget, #E9F2FE)',

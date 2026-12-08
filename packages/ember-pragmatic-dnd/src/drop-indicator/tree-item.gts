@@ -22,27 +22,47 @@ function resolve(instruction: Instruction): {
   reparentIndent: string;
 } {
   const isBlocked = instruction.type === 'instruction-blocked';
-  const inner = instruction.type === 'instruction-blocked' ? instruction.desired : instruction;
+  const inner =
+    instruction.type === 'instruction-blocked'
+      ? instruction.desired
+      : instruction;
   return {
     instruction: inner,
     appearance: isBlocked ? 'warning' : 'default',
     indent: `${inner.currentLevel * inner.indentPerLevel}px`,
     reparentIndent:
-      inner.type === 'reparent' ? `${inner.desiredLevel * inner.indentPerLevel}px` : '0px',
+      inner.type === 'reparent'
+        ? `${inner.desiredLevel * inner.indentPerLevel}px`
+        : '0px',
   };
 }
 
-const is = (instruction: Unblocked, type: Unblocked['type']) => instruction.type === type;
+const is = (instruction: Unblocked, type: Unblocked['type']) =>
+  instruction.type === type;
 
 /** Draws a `tree-item` hitbox instruction (reorder above/below, make child, reparent). */
 export const DropIndicator: TOC<DropIndicatorSignature> = <template>
   {{#let (resolve @instruction) as |r|}}
     {{#if (is r.instruction "reorder-above")}}
-      <Line @edge="top" @appearance={{r.appearance}} @colors={{@colors}} @indent={{r.indent}} />
+      <Line
+        @edge="top"
+        @appearance={{r.appearance}}
+        @colors={{@colors}}
+        @indent={{r.indent}}
+      />
     {{else if (is r.instruction "reorder-below")}}
-      <Line @edge="bottom" @appearance={{r.appearance}} @colors={{@colors}} @indent={{r.indent}} />
+      <Line
+        @edge="bottom"
+        @appearance={{r.appearance}}
+        @colors={{@colors}}
+        @indent={{r.indent}}
+      />
     {{else if (is r.instruction "make-child")}}
-      <Border @appearance={{r.appearance}} @colors={{@colors}} @indent={{r.indent}} />
+      <Border
+        @appearance={{r.appearance}}
+        @colors={{@colors}}
+        @indent={{r.indent}}
+      />
     {{else if (is r.instruction "reparent")}}
       <Line
         @edge="bottom"

@@ -94,13 +94,20 @@ type EventInit = Partial<Input> & {
 function withPage(event: Event, init: EventInit): Event {
   for (const key of ['pageX', 'pageY'] as const) {
     if (init[key] !== undefined) {
-      Object.defineProperty(event, key, { value: init[key], configurable: true });
+      Object.defineProperty(event, key, {
+        value: init[key],
+        configurable: true,
+      });
     }
   }
   return event;
 }
 
-function dispatchDrag(type: string, target: EventTarget, init: EventInit = {}): boolean {
+function dispatchDrag(
+  type: string,
+  target: EventTarget,
+  init: EventInit = {},
+): boolean {
   const { pageX: _x, pageY: _y, ...rest } = init;
   void _x;
   void _y;
@@ -114,25 +121,42 @@ function dispatchDrag(type: string, target: EventTarget, init: EventInit = {}): 
   return target.dispatchEvent(withPage(event, init));
 }
 
-function dispatchMouse(type: string, target: EventTarget, init: EventInit = {}): boolean {
+function dispatchMouse(
+  type: string,
+  target: EventTarget,
+  init: EventInit = {},
+): boolean {
   const { pageX: _x, pageY: _y, ...rest } = init;
   void _x;
   void _y;
-  const event = new MouseEvent(type, { bubbles: true, cancelable: true, composed: true, ...rest });
+  const event = new MouseEvent(type, {
+    bubbles: true,
+    cancelable: true,
+    composed: true,
+    ...rest,
+  });
   return target.dispatchEvent(withPage(event, init));
 }
 
 export const fireEvent = {
-  dragStart: (t: EventTarget, init?: EventInit) => dispatchDrag('dragstart', t, init),
+  dragStart: (t: EventTarget, init?: EventInit) =>
+    dispatchDrag('dragstart', t, init),
   drag: (t: EventTarget, init?: EventInit) => dispatchDrag('drag', t, init),
-  dragEnter: (t: EventTarget, init?: EventInit) => dispatchDrag('dragenter', t, init),
-  dragOver: (t: EventTarget, init?: EventInit) => dispatchDrag('dragover', t, init),
-  dragLeave: (t: EventTarget, init?: EventInit) => dispatchDrag('dragleave', t, init),
+  dragEnter: (t: EventTarget, init?: EventInit) =>
+    dispatchDrag('dragenter', t, init),
+  dragOver: (t: EventTarget, init?: EventInit) =>
+    dispatchDrag('dragover', t, init),
+  dragLeave: (t: EventTarget, init?: EventInit) =>
+    dispatchDrag('dragleave', t, init),
   drop: (t: EventTarget, init?: EventInit) => dispatchDrag('drop', t, init),
-  dragEnd: (t: EventTarget, init?: EventInit) => dispatchDrag('dragend', t, init),
-  pointerMove: (t: EventTarget, init?: EventInit) => dispatchMouse('pointermove', t, init),
-  pointerDown: (t: EventTarget, init?: EventInit) => dispatchMouse('pointerdown', t, init),
-  pointerUp: (t: EventTarget, init?: EventInit) => dispatchMouse('pointerup', t, init),
+  dragEnd: (t: EventTarget, init?: EventInit) =>
+    dispatchDrag('dragend', t, init),
+  pointerMove: (t: EventTarget, init?: EventInit) =>
+    dispatchMouse('pointermove', t, init),
+  pointerDown: (t: EventTarget, init?: EventInit) =>
+    dispatchMouse('pointerdown', t, init),
+  pointerUp: (t: EventTarget, init?: EventInit) =>
+    dispatchMouse('pointerup', t, init),
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -164,7 +188,9 @@ export function appendToBody(...elements: Element[]): CleanupFn {
   };
 }
 
-export function getEmptyHistory(input: Input = getDefaultInput()): DragLocationHistory {
+export function getEmptyHistory(
+  input: Input = getDefaultInput(),
+): DragLocationHistory {
   const noWhere: DragLocation = { input, dropTargets: [] };
   return {
     initial: noWhere,
@@ -178,10 +204,15 @@ export function getInitialHistory(
   input: Input = getDefaultInput(),
 ): DragLocationHistory {
   const location: DragLocation = { input, dropTargets };
-  return { initial: location, current: location, previous: { dropTargets: [] } };
+  return {
+    initial: location,
+    current: location,
+    previous: { dropTargets: [] },
+  };
 }
 
 export function setBoundingClientRect(el: Element, rect: DOMRect): CleanupFn {
+  // eslint-disable-next-line @typescript-eslint/unbound-method -- restored on the same element
   const original = el.getBoundingClientRect;
   el.getBoundingClientRect = () => rect;
   return () => {
@@ -189,7 +220,12 @@ export function setBoundingClientRect(el: Element, rect: DOMRect): CleanupFn {
   };
 }
 
-export function getRect(box: { top: number; bottom: number; left: number; right: number }): DOMRect {
+export function getRect(box: {
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+}): DOMRect {
   return {
     top: box.top,
     right: box.right,
@@ -275,7 +311,13 @@ export const userEvent = {
 
 type SimpleItem = { data: string; type: string } | File;
 
-export function addItemsToEvent({ event, items }: { event: DragEvent; items: SimpleItem[] }): void {
+export function addItemsToEvent({
+  event,
+  items,
+}: {
+  event: DragEvent;
+  items: SimpleItem[];
+}): void {
   for (const item of items) {
     if (item instanceof File) {
       event.dataTransfer?.items.add(item);
@@ -286,7 +328,13 @@ export function addItemsToEvent({ event, items }: { event: DragEvent; items: Sim
 }
 
 export const nativeDrag = {
-  startExternal({ items, target = document.body }: { items: SimpleItem[]; target?: Element }): void {
+  startExternal({
+    items,
+    target = document.body,
+  }: {
+    items: SimpleItem[];
+    target?: Element;
+  }): void {
     const event = new DragEvent('dragenter', {
       cancelable: true,
       bubbles: true,
@@ -296,7 +344,11 @@ export const nativeDrag = {
     target.dispatchEvent(event);
     raf.step();
   },
-  startTextSelectionDrag({ element = document.body }: { element?: Element }): void {
+  startTextSelectionDrag({
+    element = document.body,
+  }: {
+    element?: Element;
+  }): void {
     const text = getFirstTextNode(element);
     const event = new DragEvent('dragstart', {
       cancelable: true,
@@ -313,7 +365,13 @@ export const nativeDrag = {
     text.dispatchEvent(event);
     raf.step();
   },
-  drop({ items = [], target = document.body }: { items?: SimpleItem[]; target?: Element }): DragEvent {
+  drop({
+    items = [],
+    target = document.body,
+  }: {
+    items?: SimpleItem[];
+    target?: Element;
+  }): DragEvent {
     const event = new DragEvent('drop', {
       cancelable: true,
       bubbles: true,
@@ -401,7 +459,9 @@ function isMatcher(value: unknown): value is AnyMatcher {
 export function normalize(actual: unknown, expected: unknown): unknown {
   if (isMatcher(expected)) return expected[ANY](actual) ? actual : expected;
   if (Array.isArray(expected)) {
-    return expected.map((e, i) => normalize(Array.isArray(actual) ? actual[i] : undefined, e));
+    return expected.map((e, i) =>
+      normalize(Array.isArray(actual) ? actual[i] : undefined, e),
+    );
   }
   if (
     expected &&
@@ -413,7 +473,10 @@ export function normalize(actual: unknown, expected: unknown): unknown {
     const out: Record<string | symbol, unknown> = {};
     const a = (actual ?? {}) as Record<string | symbol, unknown>;
     for (const key of Reflect.ownKeys(expected)) {
-      out[key] = normalize(a[key], (expected as Record<string | symbol, unknown>)[key]);
+      out[key] = normalize(
+        a[key],
+        (expected as Record<string | symbol, unknown>)[key],
+      );
     }
     return out;
   }
@@ -421,25 +484,44 @@ export function normalize(actual: unknown, expected: unknown): unknown {
 }
 
 /** `expect(fn).toHaveBeenCalledWith(...expected)` (any call matches). */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function calledWith(assert: Assert, fn: Spy<any[], any>, ...expected: unknown[]): void {
-  const match = fn.calls.find((call) => QUnit.equiv(call, normalize(call, expected)));
+export function calledWith(
+  assert: Assert,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  fn: Spy<any[], any>,
+  ...expected: unknown[]
+): void {
+  const match = fn.calls.find((call) =>
+    QUnit.equiv(call, normalize(call, expected)),
+  );
   if (match) {
     assert.true(true, 'called with the expected arguments');
   } else {
     const last = fn.calls[fn.calls.length - 1];
-    assert.deepEqual(last, normalize(last, expected), 'called with the expected arguments');
+    assert.deepEqual(
+      last,
+      normalize(last, expected),
+      'called with the expected arguments',
+    );
   }
 }
 
 /** `expect(fn).toHaveBeenCalledTimes(n)` */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function calledTimes(assert: Assert, fn: Spy<any[], any>, times: number): void {
+export function calledTimes(
+  assert: Assert,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  fn: Spy<any[], any>,
+  times: number,
+): void {
   assert.strictEqual(fn.callCount, times, `called ${times} time(s)`);
 }
 
 /** `expect(actual).toEqual(expected)` with matcher sentinels. */
-export function equal(assert: Assert, actual: unknown, expected: unknown, message?: string): void {
+export function equal(
+  assert: Assert,
+  actual: unknown,
+  expected: unknown,
+  message?: string,
+): void {
   assert.deepEqual(actual, normalize(actual, expected), message);
 }
 
@@ -464,11 +546,12 @@ export class Ref<T extends Element = HTMLElement> {
   @tracked current: T | null = null;
 }
 
-export const ref = modifier<{ Element: Element; Args: { Positional: [Ref<Element>] } }>(
-  (element, [target]) => {
-    target.current = element;
-  },
-);
+export const ref = modifier<{
+  Element: Element;
+  Args: { Positional: [Ref<Element>] };
+}>((element, [target]) => {
+  target.current = element;
+});
 
 /**
  * `jest.spyOn(object, key)`: replaces `object[key]` with a spy (calling `impl`, or the original

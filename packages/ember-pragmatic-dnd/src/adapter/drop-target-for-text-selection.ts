@@ -11,7 +11,10 @@ import { makeDropTargetModifier } from '../-private/drop-target-modifier.ts';
 /** Upstream's `dropTargetForTextSelection()` args. */
 export type TextSelectionDropTargetArgs = Parameters<typeof upstream>[0];
 
-export type TextSelectionDropTargetModifierArgs = Omit<TextSelectionDropTargetArgs, 'element'> & {
+export type TextSelectionDropTargetModifierArgs = Omit<
+  TextSelectionDropTargetArgs,
+  'element'
+> & {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   state?: DropTargetState<any, TextSelectionDragType>;
 };
@@ -23,11 +26,14 @@ export interface DropTargetForTextSelectionSignature {
 
 // Text selection drags have no `onGenerateDragPreview` (the browser draws the selection).
 export const dropTargetForTextSelection =
-  /* @__PURE__ */ makeDropTargetModifier<DropTargetForTextSelectionSignature>(upstream, [
-    'onDragStart',
-    'onDrag',
-    'onDropTargetChange',
-    'onDrop',
-    'onDragEnter',
-    'onDragLeave',
-  ]);
+  /* @__PURE__ */ makeDropTargetModifier<DropTargetForTextSelectionSignature>(
+    upstream,
+    [
+      'onDragStart',
+      'onDrag',
+      'onDropTargetChange',
+      'onDrop',
+      'onDragEnter',
+      'onDragLeave',
+    ],
+  );

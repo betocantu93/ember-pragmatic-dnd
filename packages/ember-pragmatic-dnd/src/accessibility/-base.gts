@@ -1,7 +1,10 @@
 import Component from '@glimmer/component';
 import type Owner from '@ember/owner';
 import { ensureStyleSheet } from '../-private/style-sheet.ts';
-import type { DragHandleButtonAppearance, DragHandleButtonArgs } from './types.ts';
+import type {
+  DragHandleButtonAppearance,
+  DragHandleButtonArgs,
+} from './types.ts';
 
 /*
  * Port of `drag-handle-button-base.tsx` (@atlaskit/pragmatic-drag-and-drop-react-accessibility).
@@ -34,13 +37,14 @@ const css = `
   background-color: var(--ds-background-selected, #E9F2FE);
   color: var(--ds-text-selected, #1868DB);
 }
-[data-pdnd-drag-handle-icon] { display: inline-flex; flex-shrink: 0; }
+[data-pdnd-drag-handle-icon], [data-pdnd-drag-handle-small] { display: inline-flex; flex-shrink: 0; }
 [data-pdnd-drag-handle-icon] svg { fill: currentColor; overflow: hidden; pointer-events: none; }
 `;
 
 /** As `@atlaskit/ds-lib/is-safari`, which upstream's public package cannot use either. */
 function isSafari(): boolean {
-  const userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent.toLowerCase();
+  const userAgent =
+    typeof navigator === 'undefined' ? '' : navigator.userAgent.toLowerCase();
   return userAgent.includes('safari') && !userAgent.includes('chrome');
 }
 
@@ -63,7 +67,9 @@ export default class DragHandleButtonBase extends Component<DragHandleButtonBase
   }
 
   get appearance(): DragHandleButtonAppearance {
-    return this.args.isSelected ? 'selected' : (this.args.appearance ?? 'default');
+    return this.args.isSelected
+      ? 'selected'
+      : (this.args.appearance ?? 'default');
   }
 
   // Safari does not focus a button on a click. As in `Pressable`, a `tabIndex` lets the click

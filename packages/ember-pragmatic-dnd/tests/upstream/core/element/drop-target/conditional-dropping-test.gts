@@ -3,7 +3,11 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
-import { draggable, dropTargetForElements, monitorForElements } from '#src/index.ts';
+import {
+  draggable,
+  dropTargetForElements,
+  monitorForElements,
+} from '#src/index.ts';
 import {
   byTest,
   fireEvent,
@@ -30,7 +34,10 @@ module('upstream | element/drop-target/conditional-dropping', function (hooks) {
     await render(
       <template>
         <div {{dropTargetForElements canDrop=no onDragStart=(push "a:start")}}>
-          <div data-test="draggable" {{draggable onDragStart=(push "draggable:start")}}></div>
+          <div
+            data-test="draggable"
+            {{draggable onDragStart=(push "draggable:start")}}
+          ></div>
         </div>
       </template>,
     );
@@ -129,7 +136,11 @@ module('upstream | element/drop-target/conditional-dropping', function (hooks) {
 
         userEvent.lift(draggableEl);
 
-        assert.deepEqual(ordered, ['draggable:start', 'a:start', 'monitor:start']);
+        assert.deepEqual(ordered, [
+          'draggable:start',
+          'a:start',
+          'monitor:start',
+        ]);
         ordered.length = 0;
 
         // now disabling A
@@ -152,7 +163,10 @@ module('upstream | element/drop-target/conditional-dropping', function (hooks) {
 
         await render(
           <template>
-            <div data-test="draggable" {{draggable onDropTargetChange=(push "draggable:update")}}></div>
+            <div
+              data-test="draggable"
+              {{draggable onDropTargetChange=(push "draggable:update")}}
+            ></div>
             {{! I will allow a drop (but it won't matter because B will block it) }}
             <div
               {{dropTargetForElements
@@ -233,7 +247,10 @@ module('upstream | element/drop-target/conditional-dropping', function (hooks) {
                 {{! canDrop: () => true is the default }}
                 <div
                   data-test="C"
-                  {{dropTargetForElements getData=(data "c") getDropEffect=(dropEffect "c")}}
+                  {{dropTargetForElements
+                    getData=(data "c")
+                    getDropEffect=(dropEffect "c")
+                  }}
                 ></div>
               </div>
             </div>
@@ -246,7 +263,12 @@ module('upstream | element/drop-target/conditional-dropping', function (hooks) {
 
         fireEvent.dragEnter(byTest('C'));
 
-        assert.deepEqual(ordered, ['c:data', 'c:dropEffect', 'a:data', 'a:dropEffect']);
+        assert.deepEqual(ordered, [
+          'c:data',
+          'c:dropEffect',
+          'a:data',
+          'a:dropEffect',
+        ]);
       });
     });
   });

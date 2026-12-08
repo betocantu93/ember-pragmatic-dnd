@@ -4,7 +4,12 @@ import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
 import { draggable, monitorForElements } from '#src/index.ts';
-import { byTest, fireEvent, setupPdnd, testOwner } from '../../../../helpers/pdnd.ts';
+import {
+  byTest,
+  fireEvent,
+  setupPdnd,
+  testOwner,
+} from '../../../../helpers/pdnd.ts';
 
 module('upstream | element/monitor/uniqueness', function (hooks) {
   setupRenderingTest(hooks);
@@ -18,7 +23,10 @@ module('upstream | element/monitor/uniqueness', function (hooks) {
     };
     await render(
       <template>
-        <div data-test="A" {{draggable onGenerateDragPreview=(push "draggable:preview")}}></div>
+        <div
+          data-test="A"
+          {{draggable onGenerateDragPreview=(push "draggable:preview")}}
+        ></div>
       </template>,
     );
     // Ember: the same args object, registered for the same owner twice.
@@ -28,6 +36,10 @@ module('upstream | element/monitor/uniqueness', function (hooks) {
 
     fireEvent.dragStart(byTest('A'));
 
-    assert.deepEqual(ordered, ['draggable:preview', 'monitor:preview', 'monitor:preview']);
+    assert.deepEqual(ordered, [
+      'draggable:preview',
+      'monitor:preview',
+      'monitor:preview',
+    ]);
   });
 });

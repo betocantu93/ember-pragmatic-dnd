@@ -29,7 +29,11 @@ import { fireEvent, setupPdnd } from '../../../helpers/pdnd.ts';
 type Add = (args: { label: string; isDragging: boolean }) => void;
 
 interface EffectSignature {
-  Args: { isDragging: boolean; add: Add; setIsDragging: (value: boolean) => void };
+  Args: {
+    isDragging: boolean;
+    add: Add;
+    setIsDragging: (value: boolean) => void;
+  };
 }
 
 class Effect extends Component<EffectSignature> {
@@ -79,13 +83,20 @@ class App extends Component<AppSignature> {
   };
 
   onGenerateDragPreview = (): void => {
-    this.args.add({ label: 'draggable+onGenerateDragPreview', isDragging: this.isDragging });
+    this.args.add({
+      label: 'draggable+onGenerateDragPreview',
+      isDragging: this.isDragging,
+    });
   };
 
   <template>
     {{this.logRender this.isDragging}}
     {{#each (array this.isDragging) key="@identity" as |isDragging|}}
-      <Effect @isDragging={{isDragging}} @add={{@add}} @setIsDragging={{this.setIsDragging}} />
+      <Effect
+        @isDragging={{isDragging}}
+        @add={{@add}}
+        @setIsDragging={{this.setIsDragging}}
+      />
     {{/each}}
     <div {{draggable onGenerateDragPreview=this.onGenerateDragPreview}}>Drag me</div>
   </template>
@@ -104,7 +115,10 @@ module('upstream | ember/adding-monitors-during-events', function (hooks) {
     await render(<template><App @add={{add}} @flush={{false}} /></template>);
 
     // initial render
-    assert.deepEqual(ordered, ['render:isDragging=false', 'effect:isDragging=false']);
+    assert.deepEqual(ordered, [
+      'render:isDragging=false',
+      'effect:isDragging=false',
+    ]);
     ordered.length = 0;
 
     const draggableElement = document.querySelector('[draggable="true"]');
@@ -137,7 +151,10 @@ module('upstream | ember/adding-monitors-during-events', function (hooks) {
     await render(<template><App @add={{add}} @flush={{true}} /></template>);
 
     // initial render
-    assert.deepEqual(ordered, ['render:isDragging=false', 'effect:isDragging=false']);
+    assert.deepEqual(ordered, [
+      'render:isDragging=false',
+      'effect:isDragging=false',
+    ]);
     ordered.length = 0;
 
     const draggableElement = document.querySelector('[draggable="true"]');

@@ -3,7 +3,10 @@ import DragHandleButtonBase from './-base.gts';
 import DragHandleVerticalIcon from './-icon.gts';
 import type { DragHandleButtonArgs } from './types.ts';
 
-export type { DragHandleButtonAppearance, DragHandleButtonArgs } from './types.ts';
+export type {
+  DragHandleButtonAppearance,
+  DragHandleButtonArgs,
+} from './types.ts';
 
 export interface DragHandleButtonSignature {
   Element: HTMLButtonElement;
@@ -25,7 +28,11 @@ export const DragHandleButton: TOC<DragHandleButtonSignature> = <template>
     @type={{@type}}
     ...attributes
   >
-    <DragHandleVerticalIcon @spacing="spacious" @label={{@label}} @size="small" />
+    <DragHandleVerticalIcon
+      @spacing="spacious"
+      @label={{@label}}
+      @size="small"
+    />
   </DragHandleButtonBase>
 </template>;
 

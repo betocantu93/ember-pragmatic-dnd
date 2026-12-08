@@ -12,20 +12,31 @@ import {
   autoScrollForTextSelection as upstream,
   autoScrollWindowForTextSelection as upstreamWindow,
 } from '@atlaskit/pragmatic-drag-and-drop-auto-scroll/text-selection';
-import { makeAutoScrollModifier, registerForOwner } from '../-private/auto-scroll.ts';
+import {
+  makeAutoScrollModifier,
+  registerForOwner,
+} from '../-private/auto-scroll.ts';
 
 /** Upstream's `autoScrollForTextSelection()` args. */
 export type AutoScrollForTextSelectionArgs = Parameters<typeof upstream>[0];
 /** Upstream's `autoScrollWindowForTextSelection()` args. */
-export type AutoScrollWindowForTextSelectionArgs = Parameters<typeof upstreamWindow>[0];
+export type AutoScrollWindowForTextSelectionArgs = Parameters<
+  typeof upstreamWindow
+>[0];
 
 export interface AutoScrollForTextSelectionSignature {
   Element: Element;
   Args: { Named: Omit<AutoScrollForTextSelectionArgs, 'element'> };
 }
 
-export const autoScrollForTextSelection = /* @__PURE__ */ makeAutoScrollModifier<AutoScrollForTextSelectionSignature>(upstream);
+export const autoScrollForTextSelection =
+  /* @__PURE__ */ makeAutoScrollModifier<AutoScrollForTextSelectionSignature>(
+    upstream,
+  );
 
-export function autoScrollWindowForTextSelection(owner: object, args: AutoScrollWindowForTextSelectionArgs = {}): void {
+export function autoScrollWindowForTextSelection(
+  owner: object,
+  args: AutoScrollWindowForTextSelectionArgs = {},
+): void {
   registerForOwner(owner, args, upstreamWindow);
 }

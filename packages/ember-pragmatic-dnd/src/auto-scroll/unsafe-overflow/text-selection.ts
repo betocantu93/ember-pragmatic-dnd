@@ -9,12 +9,18 @@ import { unsafeOverflowAutoScrollForTextSelection as upstream } from '@atlaskit/
 import { makeAutoScrollModifier } from '../../-private/auto-scroll.ts';
 
 /** Upstream's `unsafeOverflowAutoScrollForTextSelection()` args. */
-export type UnsafeOverflowAutoScrollForTextSelectionArgs = Parameters<typeof upstream>[0];
+export type UnsafeOverflowAutoScrollForTextSelectionArgs = Parameters<
+  typeof upstream
+>[0];
 
 export interface UnsafeOverflowAutoScrollForTextSelectionSignature {
   Element: Element;
-  Args: { Named: Omit<UnsafeOverflowAutoScrollForTextSelectionArgs, 'element'> };
+  Args: {
+    Named: Omit<UnsafeOverflowAutoScrollForTextSelectionArgs, 'element'>;
+  };
 }
 
 export const unsafeOverflowAutoScrollForTextSelection =
-  /* @__PURE__ */ makeAutoScrollModifier<UnsafeOverflowAutoScrollForTextSelectionSignature>(upstream);
+  /* @__PURE__ */ makeAutoScrollModifier<UnsafeOverflowAutoScrollForTextSelectionSignature>(
+    upstream,
+  );

@@ -5,7 +5,13 @@ import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
 import { dropTargetForTextSelection } from '#src/adapter/drop-target-for-text-selection.ts';
 import { monitorForTextSelection } from '#src/adapter/monitor-for-text-selection.ts';
-import { byTest, fireEvent, nativeDrag, setupPdnd, testOwner } from '../../../../helpers/pdnd.ts';
+import {
+  byTest,
+  fireEvent,
+  nativeDrag,
+  setupPdnd,
+  testOwner,
+} from '../../../../helpers/pdnd.ts';
 
 module('upstream | text-selection/drop-targets/nested', function (hooks) {
   setupRenderingTest(hooks);
@@ -56,11 +62,22 @@ module('upstream | text-selection/drop-targets/nested', function (hooks) {
 
     fireEvent.dragOver(byTest('B'));
 
-    assert.deepEqual(ordered, ['b:change', 'b:enter', 'a:change', 'a:enter', 'monitor:change']);
+    assert.deepEqual(ordered, [
+      'b:change',
+      'b:enter',
+      'a:change',
+      'a:enter',
+      'monitor:change',
+    ]);
     ordered.length = 0;
 
     fireEvent.dragOver(byTest('A'));
 
-    assert.deepEqual(ordered, ['b:change', 'b:leave', 'a:change', 'monitor:change']);
+    assert.deepEqual(ordered, [
+      'b:change',
+      'b:leave',
+      'a:change',
+      'monitor:change',
+    ]);
   });
 });

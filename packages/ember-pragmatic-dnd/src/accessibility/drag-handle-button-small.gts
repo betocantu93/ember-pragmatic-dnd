@@ -14,19 +14,20 @@ export interface DragHandleButtonSmallSignature {
  * @deprecated Please use `DragHandleButton` (as upstream: the tiny icon and its 8x16 hitbox are
  * below the 24x24 minimum target size).
  */
-export const DragHandleButtonSmall: TOC<DragHandleButtonSmallSignature> = <template>
-  <DragHandleButtonBase
-    @appearance={{@appearance}}
-    @isSelected={{@isSelected}}
-    @testId={{@testId}}
-    @type={{@type}}
-    ...attributes
-  >
-    <span style="display: inline-flex">
-      {{! Relying on currentColor for color }}
-      <DragHandleVerticalIcon @label={{@label}} @size="small" />
-    </span>
-  </DragHandleButtonBase>
-</template>;
+export const DragHandleButtonSmall: TOC<DragHandleButtonSmallSignature> =
+  <template>
+    <DragHandleButtonBase
+      @appearance={{@appearance}}
+      @isSelected={{@isSelected}}
+      @testId={{@testId}}
+      @type={{@type}}
+      ...attributes
+    >
+      <span data-pdnd-drag-handle-small>
+        {{! Relying on currentColor for color }}
+        <DragHandleVerticalIcon @label={{@label}} @size="small" />
+      </span>
+    </DragHandleButtonBase>
+  </template>;
 
 export default DragHandleButtonSmall;

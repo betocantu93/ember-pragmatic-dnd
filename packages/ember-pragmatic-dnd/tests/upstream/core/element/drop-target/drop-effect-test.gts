@@ -32,7 +32,10 @@ module('upstream | element/drop-target/drop-effect', function (hooks) {
     const push = (value: string) => () => ordered.push(value);
     await render(
       <template>
-        <div data-test="draggable" {{draggable onGenerateDragPreview=(push "preview")}}></div>
+        <div
+          data-test="draggable"
+          {{draggable onGenerateDragPreview=(push "preview")}}
+        ></div>
       </template>,
     );
 
@@ -138,7 +141,9 @@ module('upstream | element/drop-target/drop-effect', function (hooks) {
             getDropEffect=(effect "copy")
           }}
         >
-          <div {{dropTargetForElements onGenerateDragPreview=(push "b:preview")}}>
+          <div
+            {{dropTargetForElements onGenerateDragPreview=(push "b:preview")}}
+          >
             <div
               data-test="draggable"
               {{draggable onGenerateDragPreview=(push "draggable:preview")}}
@@ -332,7 +337,9 @@ module('upstream | element/drop-target/drop-effect', function (hooks) {
             getDropEffect=getDropEffectA
           }}
         >
-          <div {{dropTargetForElements onGenerateDragPreview=(push "b:preview")}}>
+          <div
+            {{dropTargetForElements onGenerateDragPreview=(push "b:preview")}}
+          >
             <div
               data-test="draggable"
               {{draggable onGenerateDragPreview=(push "draggable:preview")}}

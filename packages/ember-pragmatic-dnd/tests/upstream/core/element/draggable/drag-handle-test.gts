@@ -36,7 +36,10 @@ module('upstream | element/draggable/drag-handle', function (hooks) {
         <div
           data-test="parent"
           {{ref handle}}
-          {{draggable dragHandle=handle.current onGenerateDragPreview=onGenerateDragPreview}}
+          {{draggable
+            dragHandle=handle.current
+            onGenerateDragPreview=onGenerateDragPreview
+          }}
         ></div>
       </template>,
     );
@@ -63,7 +66,10 @@ module('upstream | element/draggable/drag-handle', function (hooks) {
       <template>
         <div
           data-test="parent"
-          {{draggable dragHandle=handle.current onGenerateDragPreview=onGenerateDragPreview}}
+          {{draggable
+            dragHandle=handle.current
+            onGenerateDragPreview=onGenerateDragPreview
+          }}
         >
           <div data-test="dragHandle" {{ref handle}}></div>
         </div>
@@ -93,7 +99,10 @@ module('upstream | element/draggable/drag-handle', function (hooks) {
       <template>
         <div
           data-test="draggable"
-          {{draggable dragHandle=handle.current onGenerateDragPreview=onGenerateDragPreview}}
+          {{draggable
+            dragHandle=handle.current
+            onGenerateDragPreview=onGenerateDragPreview
+          }}
         >
           <div data-test="dragHandle" {{ref handle}}>
             <div data-test="dragHandleChild"></div>
@@ -125,7 +134,10 @@ module('upstream | element/draggable/drag-handle', function (hooks) {
       <template>
         <div
           data-test="parent"
-          {{draggable dragHandle=handle.current onGenerateDragPreview=onGenerateDragPreview}}
+          {{draggable
+            dragHandle=handle.current
+            onGenerateDragPreview=onGenerateDragPreview
+          }}
         >
           <div {{ref handle}}>
             <div></div>

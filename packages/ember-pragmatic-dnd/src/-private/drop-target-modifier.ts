@@ -15,7 +15,12 @@ type Payload = BaseEventPayload<AllDragTypes> & { self: DropTargetRecord };
 type AnyState = DropTargetState<Record<string | symbol, unknown>, AllDragTypes>;
 
 /** Options every drop target accepts, in all three adapters. */
-const FEEDBACK_KEYS = ['getData', 'canDrop', 'getDropEffect', 'getIsSticky'] as const;
+const FEEDBACK_KEYS = [
+  'getData',
+  'canDrop',
+  'getDropEffect',
+  'getIsSticky',
+] as const;
 const EVENT_KEYS = [
   'onGenerateDragPreview',
   'onDragStart',
@@ -27,7 +32,9 @@ const EVENT_KEYS = [
 ] as const;
 
 function isOver(payload: Payload): boolean {
-  return payload.location.current.dropTargets.some((t) => t.element === payload.self.element);
+  return payload.location.current.dropTargets.some(
+    (t) => t.element === payload.self.element,
+  );
 }
 
 /**
@@ -39,7 +46,8 @@ export function dropTargetArgs(
   named: Record<string, unknown>,
   eventKeys: readonly string[] = EVENT_KEYS,
 ): Record<string, unknown> {
-  const state = (): AnyState | undefined => named['state'] as AnyState | undefined;
+  const state = (): AnyState | undefined =>
+    named['state'] as AnyState | undefined;
 
   const withState =
     (key: string, update: (s: AnyState, payload: Payload) => void) =>
@@ -91,7 +99,11 @@ export function makeDropTargetModifier<Signature>(
     modify(element: unknown, _positional: unknown, named: unknown): void {
       if (this.cleanup) return;
       this.cleanup = register(
-        dropTargetArgs(element as Element, named as Record<string, unknown>, eventKeys) as never,
+        dropTargetArgs(
+          element as Element,
+          named as Record<string, unknown>,
+          eventKeys,
+        ) as never,
       );
     }
   };

@@ -15,7 +15,8 @@ import {
   userEvent,
 } from '../../../../helpers/pdnd.ts';
 
-const el = (selector: string) => document.querySelector(`[data-test="${selector}"]`) as HTMLElement;
+const el = (selector: string) =>
+  document.querySelector(`[data-test="${selector}"]`) as HTMLElement;
 
 module('upstream | element/draggable/get-initial-data', function (hooks) {
   setupRenderingTest(hooks);

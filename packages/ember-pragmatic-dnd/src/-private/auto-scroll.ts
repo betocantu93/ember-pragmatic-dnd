@@ -5,7 +5,12 @@ import type { ArgsFor } from 'ember-modifier';
 import type { CleanupFn } from '@atlaskit/pragmatic-drag-and-drop/types';
 import { liveArgs, type ModifierClass } from './live-args.ts';
 
-const KEYS = ['canScroll', 'getAllowedAxis', 'getConfiguration', 'getOverflow'] as const;
+const KEYS = [
+  'canScroll',
+  'getAllowedAxis',
+  'getConfiguration',
+  'getOverflow',
+] as const;
 
 /**
  * Auto-scroll modifiers: upstream's element registry keeps the args object (`make-api.ts`:
@@ -27,7 +32,9 @@ export function makeAutoScrollModifier<Signature>(
 
     modify(element: unknown, _positional: unknown, named: unknown): void {
       if (this.cleanup) return;
-      this.cleanup = register(liveArgs({ element }, named as Record<string, unknown>, KEYS) as never);
+      this.cleanup = register(
+        liveArgs<never>({ element }, named as Record<string, unknown>, KEYS),
+      );
     }
   };
 }

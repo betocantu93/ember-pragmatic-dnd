@@ -1,0 +1,149 @@
+/* documentation/examples/table.vr.ap.tsx and pieces/table/* */
+.table-scrollable {
+  height: 50vh;
+  overflow-y: scroll;
+  overflow-x: visible;
+}
+/* @atlaskit/css-reset table styles, which upstream's example page applies */
+.table-example {
+  width: 100%;
+  table-layout: fixed;
+  /* We don't want to collapse borders - otherwise the border on the header will disappear with
+     position:sticky */
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.table-example td,
+.table-example th {
+  padding: 4px 8px;
+  border: none;
+  text-align: left;
+}
+.table-example th { vertical-align: top; }
+.table-example td:last-child,
+.table-example th:last-child { padding-right: 0; }
+/* Adding a bit more space to the first column for consistency and to give room for the drop
+   indicator and the drag handle */
+.table-example th:first-of-type,
+.table-example td:first-of-type { padding-left: 40px; }
+.table-thead {
+  position: sticky;
+  top: 0;
+  /* zIndex: 2 so that the sticky header sits on top of the row items (`position:relative` for the
+     drop indicators) and of the drop indicator (zIndex: 1) */
+  z-index: 2;
+  background: var(--ds-surface);
+  border-bottom: var(--ds-border-width-selected) solid;
+}
+.table-row {
+  /* Needed for our drop indicator */
+  position: relative;
+}
+.table-row:hover { background: var(--ds-background-input-hovered); }
+.table-text-overflow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.table-no-pointer-events { pointer-events: none; display: inline-flex; }
+.table-assignee {
+  display: inline-flex;
+  flex-grow: 1;
+  align-items: center;
+  gap: var(--ds-space-100);
+}
+.table-row-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100);
+  padding: var(--ds-space-100);
+  border-radius: var(--ds-radius-small);
+  background-color: var(--ds-surface);
+}
+/* Each column in the preview will be no wider than a fully condensed column */
+.table-row-preview__item { max-width: 200px; }
+
+/* menu-button.tsx */
+.table-menu-button {
+  position: absolute;
+  top: 0;
+  display: grid;
+  align-content: center;
+  grid-template-rows: 24px;
+  width: max-content;
+  height: 100%;
+}
+.table-menu-button--row { left: 8px; }
+/* The column button has a bit more spacing than the row button, to avoid conflict with the resize
+   handle */
+.table-menu-button--column { right: 12px; }
+
+/* table-header.tsx */
+.table-th {
+  /* position:relative so our drop indicator (position:absolute) is positioned inside */
+  position: relative;
+  /* border box sizing: that is what we apply as the width for `--local-resizing-width` */
+  box-sizing: border-box;
+  width: var(--local-resizing-width);
+  padding-block: 8px;
+  border-bottom: var(--ds-border-width-selected) solid var(--ds-border);
+}
+.table-th--dragging {
+  background: var(--ds-background-disabled);
+  color: var(--ds-text-disabled);
+}
+.table-resizer {
+  --local-hitbox-width: var(--ds-space-300);
+  position: absolute;
+  z-index: 1; /* we want this to sit on top of adjacent column headers */
+  top: 0;
+  right: calc(-1 * calc(var(--local-hitbox-width) / 2));
+  flex-grow: 0;
+  width: var(--local-hitbox-width);
+  height: var(--table-height);
+  cursor: col-resize;
+}
+.table-resizer::before {
+  --local-line-width: var(--ds-border-width);
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: calc(50% - calc(var(--local-line-width) / 2));
+  width: var(--local-line-width);
+  background: var(--ds-border-brand);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.table-resizer:hover::before { opacity: 1; }
+/* turning off the resizing cursor as sometimes it can cause the cursor to flicker while resizing */
+.table-resizer--resizing { cursor: unset; }
+.table-resizer--resizing::before { opacity: 1; }
+.table-column-drop-target {
+  position: absolute;
+  top: 0;
+  height: var(--table-height);
+}
+/* for the first and last items, we are pushing a bit off the edge so that the drop indicator sits
+   completely inside the table and is not cut off by table borders */
+.table-column-drop-target--first-of-many { left: 1px; right: 0; }
+.table-column-drop-target--middle-of-many { left: 0; right: 0; }
+.table-column-drop-target--last-of-many { left: 0; right: 1px; }
+.table-column-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-050);
+  min-width: 220px;
+  padding: 0 var(--ds-space-100) var(--ds-space-100);
+  border-radius: var(--ds-radius-small);
+  background-color: var(--ds-surface);
+}
+.table-column-preview__header {
+  font-weight: var(--ds-font-weight-bold);
+  line-height: 32px;
+  border-bottom: var(--ds-border-width-selected) solid var(--ds-border);
+}
+
+/* `@atlaskit/lozenge` appearances (the shared Lozenge stand-in only styles `default`) */
+.ex-lozenge--discovery { background: var(--ds-background-discovery); color: var(--ds-text-discovery); }
+.ex-lozenge--information { background: var(--ds-background-information); color: var(--ds-text-information); }
+.ex-lozenge--success { background: var(--ds-background-success); color: var(--ds-text-success); }

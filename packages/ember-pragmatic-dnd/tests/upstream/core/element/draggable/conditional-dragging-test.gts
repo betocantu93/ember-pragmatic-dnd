@@ -33,10 +33,16 @@ module('upstream | element/draggable/conditional-dragging', function (hooks) {
     const push = (value: string) => () => ordered.push(value);
     await render(
       <template>
-        <div data-test="parent" {{draggable onGenerateDragPreview=(push "parent:preview")}}>
+        <div
+          data-test="parent"
+          {{draggable onGenerateDragPreview=(push "parent:preview")}}
+        >
           <div
             data-test="child"
-            {{draggable onGenerateDragPreview=(push "child:preview") canDrag=no}}
+            {{draggable
+              onGenerateDragPreview=(push "child:preview")
+              canDrag=no
+            }}
           ></div>
         </div>
       </template>,
@@ -54,7 +60,10 @@ module('upstream | element/draggable/conditional-dragging', function (hooks) {
     const push = (value: string) => () => ordered.push(value);
     await render(
       <template>
-        <div data-test="parent" {{draggable onGenerateDragPreview=(push "parent:preview")}}>
+        <div
+          data-test="parent"
+          {{draggable onGenerateDragPreview=(push "parent:preview")}}
+        >
           <div></div>
         </div>
       </template>,

@@ -16,7 +16,10 @@ module('upstream | element/draggable/start-location', function (hooks) {
 
     await render(
       <template>
-        <div data-test="draggable" {{draggable onDragStart=(push "draggable:start")}}></div>
+        <div
+          data-test="draggable"
+          {{draggable onDragStart=(push "draggable:start")}}
+        ></div>
       </template>,
     );
 
@@ -33,7 +36,10 @@ module('upstream | element/draggable/start-location', function (hooks) {
       <template>
         <div {{dropTargetForElements onDragStart=(push "a:start")}}>
           <div {{dropTargetForElements onDragStart=(push "b:start")}}>
-            <div data-test="draggable" {{draggable onDragStart=(push "draggable:start")}}></div>
+            <div
+              data-test="draggable"
+              {{draggable onDragStart=(push "draggable:start")}}
+            ></div>
           </div>
         </div>
       </template>,

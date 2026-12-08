@@ -4,7 +4,11 @@ import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
 import { destroy } from '@ember/destroyable';
-import { draggable, dropTargetForElements, monitorForElements } from '#src/index.ts';
+import {
+  draggable,
+  dropTargetForElements,
+  monitorForElements,
+} from '#src/index.ts';
 import type { ElementMonitorGetFeedbackArgs } from '#src/index.ts';
 import {
   byTest,
@@ -26,7 +30,11 @@ module('upstream | element/monitor/publishing-events', function (hooks) {
   test('should publish events on active monitors during a drag', async function (assert) {
     const ordered: string[] = [];
 
-    await render(<template><div data-test="draggable" {{draggable}}></div></template>);
+    await render(
+      <template>
+        <div data-test="draggable" {{draggable}}></div>
+      </template>,
+    );
     monitorForElements(testOwner(), {
       canMonitor: () => true,
       onGenerateDragPreview: () => ordered.push('monitor1'),
@@ -123,7 +131,12 @@ module('upstream | element/monitor/publishing-events', function (hooks) {
 
     // lifting in [A]
     userEvent.lift(A);
-    assert.deepEqual(ordered, ['a:preview', 'monitor:preview', 'a:start', 'monitor:start']);
+    assert.deepEqual(ordered, [
+      'a:preview',
+      'monitor:preview',
+      'a:start',
+      'monitor:start',
+    ]);
     ordered.length = 0;
 
     // now removing monitor
@@ -152,7 +165,11 @@ module('upstream | element/monitor/publishing-events', function (hooks) {
     const ordered: string[] = [];
     const canMonitor = spy(() => true);
 
-    await render(<template><div data-test="A" {{draggable}} {{dropTargetForElements}}></div></template>);
+    await render(
+      <template>
+        <div data-test="A" {{draggable}} {{dropTargetForElements}}></div>
+      </template>,
+    );
     const A = byTest('A');
     monitorForElements(testOwner(), {
       canMonitor: canMonitor,
@@ -207,7 +224,10 @@ module('upstream | element/monitor/publishing-events', function (hooks) {
       <template>
         <div
           data-test="A"
-          {{draggable onGenerateDragPreview=(push "draggable:preview") onDrop=(push "draggable:drop")}}
+          {{draggable
+            onGenerateDragPreview=(push "draggable:preview")
+            onDrop=(push "draggable:drop")
+          }}
           {{dropTargetForElements}}
         ></div>
       </template>,
@@ -250,7 +270,11 @@ module('upstream | element/monitor/publishing-events', function (hooks) {
 
     await render(
       <template>
-        <div data-test="A" {{draggable onDragStart=onDragStart onDrop=onDrop}} {{dropTargetForElements}}></div>
+        <div
+          data-test="A"
+          {{draggable onDragStart=onDragStart onDrop=onDrop}}
+          {{dropTargetForElements}}
+        ></div>
       </template>,
     );
     monitorForElements(testOwner(), {

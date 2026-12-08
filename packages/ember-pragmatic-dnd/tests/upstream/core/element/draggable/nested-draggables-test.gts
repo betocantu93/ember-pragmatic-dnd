@@ -18,11 +18,17 @@ module('upstream | element/draggable/nested-draggables', function (hooks) {
       <template>
         <div
           data-test="parent"
-          {{draggable onDragStart=(push "parent:start") onDrop=(push "parent:drop")}}
+          {{draggable
+            onDragStart=(push "parent:start")
+            onDrop=(push "parent:drop")
+          }}
         >
           <div
             data-test="child"
-            {{draggable onDragStart=(push "child:start") onDrop=(push "child:drop")}}
+            {{draggable
+              onDragStart=(push "child:start")
+              onDrop=(push "child:drop")
+            }}
           ></div>
         </div>
       </template>,
