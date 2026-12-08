@@ -3,7 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "description": "Pragmatic drag and drop's framework-agnostic Playwright specs (vendored verbatim, see UPSTREAM.json), run against the Ember examples",
-  "type": "module",
   "scripts": {
     "test": "playwright test",
     "test:chromium": "playwright test --project=chromium",

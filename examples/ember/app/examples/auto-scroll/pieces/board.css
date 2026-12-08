@@ -1,0 +1,53 @@
+/* auto-scroll/examples/pieces (board.tsx, card.tsx) */
+.as-board {
+  overflow-x: auto;
+  border-width: var(--ds-border-width);
+  border-color: var(--ds-border-accent-purple);
+  border-style: solid;
+  border-radius: var(--ds-radius-small);
+  padding: var(--ds-space-200);
+  background-color: var(--ds-surface-sunken);
+}
+.as-column-container {
+  display: flex;
+  gap: var(--ds-space-200);
+  width: min-content; /* so we can have padding around the board */
+}
+.as-column {
+  overflow-y: auto;
+  height: 300px;
+  width: 140px;
+  background-color: var(--ds-surface);
+  border-color: var(--ds-border-accent-purple);
+  border-radius: var(--ds-radius-small);
+  border-width: var(--ds-border-width);
+  border-style: solid;
+  flex-shrink: 0;
+  padding: var(--ds-space-100);
+}
+.as-column__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-100);
+}
+.as-card {
+  height: 2.5rem; /* size.400 */
+  border-width: var(--ds-border-width);
+  border-color: var(--ds-border-accent-purple);
+  border-style: solid;
+  background-color: var(--ds-background-accent-purple-subtler);
+  border-radius: var(--ds-radius-small);
+  transition-property: background-color, opacity;
+  /* @atlaskit/motion: durations.medium, easeInOut */
+  transition-duration: 350ms;
+  transition-timing-function: cubic-bezier(0.15, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  padding: var(--ds-space-050);
+}
+.as-card.is-dragging {
+  opacity: 0.4;
+}
+.as-card.is-over {
+  background-color: var(--ds-background-accent-purple-subtler-hovered);
+}

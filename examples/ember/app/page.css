@@ -1,0 +1,14 @@
+/* Page-level styles for the examples app only (the docs mount examples into VitePress pages, which
+ * own html/body). Upstream's examples render inside Atlaskit's example page with its global styles
+ * (documentation/examples/util/global-styles.tsx): ADS body font and colors. */
+html,
+body {
+  margin: 0;
+  font: var(--ds-font-body);
+  color: var(--ds-text);
+  background: var(--ds-surface);
+}
+
+.examples-index {
+  padding: 24px;
+}

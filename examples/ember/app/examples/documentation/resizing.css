@@ -1,0 +1,68 @@
+/* documentation/examples/resizing.tsx (`--grid`, `--border-*` come from upstream's util/global-styles.tsx) */
+.resizing-container {
+  --grid: 8px;
+  --border-radius: 2px;
+  --border-width: 2px;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  width: 100%;
+  border: var(--border-width) solid var(--ds-border);
+  border-radius: var(--border-radius);
+  background: var(--ds-surface);
+}
+.resizing-icon {
+  width: calc(var(--grid) * 3);
+  height: calc(var(--grid) * 3);
+  border-radius: var(--border-width);
+}
+.resizing-sidebar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+.resizing-sidebar__content {
+  flex-grow: 1;
+  flex-shrink: 1;
+  width: var(--local-resizing-width, var(--local-initial-width));
+}
+/* Quite a large draggable area, but the line itself is fairly small */
+.resizing-sidebar__divider {
+  position: relative;
+  flex-grow: 0;
+  flex-shrink: 0;
+  width: calc(var(--grid) * 4);
+  background: transparent;
+  cursor: ew-resize;
+}
+.resizing-sidebar__divider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--border-width);
+  background: var(--ds-border-brand);
+}
+/* Preventing items getting :hover effects during a drag */
+.resizing-no-pointer-events { pointer-events: none; }
+.resizing-content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--grid) * 2);
+  padding: calc(var(--grid) * 2) 0;
+}
+.resizing-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--grid);
+}
+.resizing-item {
+  width: 40px;
+  height: 40px;
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--border-radius);
+}
+.resizing-item:hover { background: var(--ds-background-accent-green-subtle); }
+.resizing-item:active { background: var(--ds-background-accent-blue-subtle); }

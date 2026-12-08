@@ -1,0 +1,21 @@
+/* react-drop-indicator/examples/colors.vr.ap.tsx */
+.rdi-colors {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-400);
+  width: 720px;
+  max-width: 100%;
+  padding: var(--ds-space-300);
+  background-color: var(--ds-surface);
+  color: var(--ds-text);
+}
+.rdi-colors__column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-300);
+}
+.rdi-colors__target {
+  position: relative;
+  padding: var(--ds-space-150);
+}

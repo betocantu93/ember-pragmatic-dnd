@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>ember-pragmatic-dnd</title>
+  <!-- a lifted card over a drop indicator (line with its terminal) -->
+  <rect x="9" y="3" width="20" height="13" rx="3" fill="#8b4ce6" transform="rotate(-8 19 9.5)"/>
+  <rect x="3" y="20" width="26" height="9" rx="2.5" fill="none" stroke="#8b4ce6" stroke-width="2" stroke-dasharray="3 2.5" opacity=".55"/>
+  <circle cx="5" cy="17.5" r="2.6" fill="none" stroke="#e04e39" stroke-width="2"/>
+  <rect x="7.6" y="16.5" width="22" height="2" rx="1" fill="#e04e39"/>
+</svg>

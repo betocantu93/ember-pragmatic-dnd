@@ -24,7 +24,7 @@ export interface AutoScrollForExternalSignature {
   Args: { Named: Omit<AutoScrollForExternalArgs, 'element'> };
 }
 
-export const autoScrollForExternal = makeAutoScrollModifier<AutoScrollForExternalSignature>(upstream);
+export const autoScrollForExternal = /* @__PURE__ */ makeAutoScrollModifier<AutoScrollForExternalSignature>(upstream);
 
 export function autoScrollWindowForExternal(owner: object, args: AutoScrollWindowForExternalArgs = {}): void {
   registerForOwner(owner, args, upstreamWindow);

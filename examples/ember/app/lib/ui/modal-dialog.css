@@ -1,0 +1,56 @@
+/* Stand-in for @atlaskit/modal-dialog (lib/ui/modal-dialog.gts). */
+.ex-modal {
+  width: 100%;
+  max-width: calc(100vw - 120px);
+  max-height: calc(100vh - 120px);
+  margin: 60px auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-large);
+  background: var(--ds-surface-overlay);
+  color: var(--ds-text);
+  box-shadow: var(--ds-shadow-overlay);
+  overflow: visible;
+}
+.ex-modal--small { width: 400px; }
+.ex-modal--medium { width: 600px; }
+.ex-modal--large { width: 800px; }
+.ex-modal::backdrop { background: var(--ds-blanket); }
+.ex-modal:focus { outline: none; }
+.ex-modal__content { display: flex; flex-direction: column; }
+.ex-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ds-space-300) var(--ds-space-300) var(--ds-space-100);
+}
+.ex-modal__title { margin: 0; font: var(--ds-font-heading-medium); color: var(--ds-text); }
+.ex-modal__body { padding: var(--ds-space-100) var(--ds-space-300); }
+.ex-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-space-100);
+  padding: var(--ds-space-300);
+}
+/* @atlaskit/form Field + label */
+.ex-field { display: flex; flex-direction: column; margin-top: var(--ds-space-100); }
+.ex-field + .ex-field { margin-top: var(--ds-space-200); }
+.ex-field__label {
+  margin-bottom: var(--ds-space-050);
+  color: var(--ds-text-subtle);
+  font: var(--ds-font-body-small);
+  font-weight: var(--ds-font-weight-bold, 653);
+}
+.ex-field__required { color: var(--ds-text-danger); padding-inline-start: var(--ds-space-025); }
+/* @atlaskit/select (as a native select) */
+.ex-select {
+  height: 40px;
+  padding: 0 var(--ds-space-100);
+  border: var(--ds-border-width) solid var(--ds-border-input);
+  border-radius: var(--ds-radius-medium);
+  background: var(--ds-background-input);
+  color: var(--ds-text);
+  font: var(--ds-font-body);
+}
+.ex-select:hover { background: var(--ds-background-input-hovered); }
+.ex-select:focus { outline: none; border-color: var(--ds-border-focused); box-shadow: inset 0 0 0 1px var(--ds-border-focused); }

@@ -13,6 +13,8 @@
     "packages/core/__tests__/playwright/scroll-just-enough-into-view.spec.ts": "67670251820228391efeb4995b41e05ba00ebee88c6474eeb995214ee7795f61",
     "packages/core/__tests__/playwright/stickiness.spec.tsx": "a12c012e0a3db5a539505d2db03ce0e953733fb665b41d1a5bbe6b6184645c7d",
     "packages/core/__tests__/playwright/text-selection.spec.ts": "2a3a323a8cf2f2a75793f75fb735c3863747f4e95b60f1b2e595b5159bf81960",
+    "packages/core/package.json": "b43b93e89471e2610479b89869e332844cd272c4f972fcfe9a544d72280bc168",
+    "packages/core/tsconfig.json": "4fe665fa811a1549575e9fc483d55d6ab1ccf9370f6744fb9023caa2860b7e0d",
     "packages/documentation/__tests__/playwright/board.spec.ts": "6809c26e2da577b6b18caaa2507aef3d22c0d35c48ec188c0ed8bd10f18e165b",
     "packages/documentation/__tests__/playwright/list-menu-focus.spec.ts": "896239a1cc3f48e2e65c84337d4554e043ea298c110932d9fa282d0bdaf40eea",
     "packages/documentation/__tests__/playwright/tree.spec.ts": "251fb4d5cff714ea67bcf6e3fc76b4f7140dfa15c0f6fb08f64c9dd92ac1fab0",

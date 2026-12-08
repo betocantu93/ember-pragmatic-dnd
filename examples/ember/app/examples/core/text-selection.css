@@ -1,0 +1,29 @@
+/* core/text-selection */
+.ts-layout {
+  display: flex;
+  align-items: stretch;
+  gap: var(--ds-space-100);
+  height: 12rem; /* size.1000 */
+  width: 600px;
+}
+.ts-container {
+  padding: var(--ds-space-100);
+  border-width: var(--ds-border-width-selected);
+  border-radius: var(--ds-radius-small);
+  border-style: solid;
+  flex: 1 1 0;
+  width: 0;
+}
+.ts-drop-target.is-over {
+  background-color: var(--ds-background-selected);
+}
+.ts-drop-target.is-potential {
+  background-color: var(--ds-background-discovery);
+  border-style: dashed;
+  border-color: var(--ds-border-discovery);
+}
+.ts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-100);
+}

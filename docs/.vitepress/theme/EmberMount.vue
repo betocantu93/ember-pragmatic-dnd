@@ -1,0 +1,42 @@
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+
+const props = defineProps<{ name: string }>();
+
+const el = ref<HTMLElement>();
+const error = ref<string>();
+let result: { destroy(): void } | undefined;
+let unmounted = false;
+
+// The demos ARE the examples app's examples (examples/ember/app/examples/<package>/<example>.gts):
+// one implementation, tested by the vendored upstream specs and shown here. Lazy: each demo (and
+// Ember itself) is its own chunk, loaded only on pages that show a demo.
+const demos = import.meta.glob<{ default: object }>('../../../examples/ember/app/examples/*/*.gts');
+
+onMounted(async () => {
+  const load = demos[`../../../examples/ember/app/examples/${props.name}.gts`];
+  if (!load) {
+    error.value = `No example named "${props.name}" in examples/ember/app/examples.`;
+    return;
+  }
+  try {
+    const [{ mount }, demo] = await Promise.all([import('./mount-ember'), load()]);
+    if (unmounted || !el.value) return;
+    result = mount(demo.default, el.value);
+  } catch (e) {
+    error.value = String(e);
+    console.error(e);
+  }
+});
+
+onBeforeUnmount(() => {
+  unmounted = true;
+  result?.destroy();
+  result = undefined;
+});
+</script>
+
+<template>
+  <div v-if="error" class="ember-demo__error">{{ error }}</div>
+  <div v-else ref="el" class="ember-demo__canvas" :data-demo="name"></div>
+</template>

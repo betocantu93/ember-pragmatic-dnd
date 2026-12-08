@@ -1,0 +1,9 @@
+.ex-menu-group + .ex-menu-group { margin-top: var(--ds-space-075); border-top: var(--ds-border-width) solid var(--ds-border); padding-top: var(--ds-space-075); }
+.ex-menu-group__title {
+  display: block;
+  padding: var(--ds-space-200) var(--ds-space-200) var(--ds-space-075);
+  color: var(--ds-text-subtle);
+  font: var(--ds-font-body-small);
+  font-weight: var(--ds-font-weight-bold, 653);
+}
+.ex-menu-group:first-child .ex-menu-group__title { padding-top: var(--ds-space-100); }

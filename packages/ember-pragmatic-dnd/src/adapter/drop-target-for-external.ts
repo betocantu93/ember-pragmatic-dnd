@@ -23,7 +23,7 @@ export interface DropTargetForExternalSignature {
 }
 
 // External drags have no `onGenerateDragPreview` (the preview belongs to another window or app).
-export const dropTargetForExternal = makeDropTargetModifier<DropTargetForExternalSignature>(
+export const dropTargetForExternal = /* @__PURE__ */ makeDropTargetModifier<DropTargetForExternalSignature>(
   upstream,
   ['onDragStart', 'onDrag', 'onDropTargetChange', 'onDrop', 'onDragEnter', 'onDragLeave'],
 );

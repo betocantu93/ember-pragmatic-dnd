@@ -1,0 +1,13 @@
+/* Stand-in for `@atlaskit/code` (inline code) */
+.ex-code {
+  display: inline;
+  padding: 0.125em 0.25em;
+  border-radius: var(--ds-radius-small);
+  background-color: var(--ds-background-neutral);
+  color: var(--ds-text);
+  font-family: var(--ds-font-family-code);
+  font-size: 0.875em;
+  font-weight: var(--ds-font-weight-regular, 400);
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}

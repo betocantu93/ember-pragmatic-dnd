@@ -17,4 +17,4 @@ export interface UnsafeOverflowAutoScrollForExternalSignature {
 }
 
 export const unsafeOverflowAutoScrollForExternal =
-  makeAutoScrollModifier<UnsafeOverflowAutoScrollForExternalSignature>(upstream);
+  /* @__PURE__ */ makeAutoScrollModifier<UnsafeOverflowAutoScrollForExternalSignature>(upstream);

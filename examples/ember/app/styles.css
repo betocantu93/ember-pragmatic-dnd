@@ -1,22 +1,11 @@
-/* Upstream's examples render inside Atlaskit's example page with its global styles
- * (documentation/examples/util/global-styles.tsx): ADS body font and colors. */
-html,
-body {
-  margin: 0;
-  font: var(--ds-font-body);
-  color: var(--ds-text);
-  background: var(--ds-surface);
-}
-
+/* Styles shared by the example ports (examples app and docs). Each example's own CSS sits next
+ * to it (app/examples/<package>/<example>.css). */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-.examples-index {
-  padding: 24px;
-}
 
 /* ---------------------------------------------------------------------------------------------
  * Shared Atlaskit stand-ins (app/lib/ui)

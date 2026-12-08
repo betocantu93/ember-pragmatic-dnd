@@ -1,0 +1,69 @@
+/* documentation/tree and documentation/tree-legacy (examples/pieces/tree*, tree*.tsx) */
+.tree-example { display: flex; justify-content: center; padding: 24px; }
+.tree {
+  display: flex;
+  box-sizing: border-box;
+  width: 280px;
+  padding: 8px;
+  flex-direction: column;
+  background: var(--ds-surface-sunken);
+}
+
+.tree-item {
+  /* needed for our action button that uses position:absolute */
+  position: relative;
+}
+.tree-item.is-idle { border-radius: 3px; cursor: pointer; }
+.tree-item.is-idle:hover { background: var(--ds-background-neutral-subtle-hovered); }
+.tree-item__button {
+  /* Without this Safari renders white text on drag. */
+  color: var(--ds-text);
+  font: inherit;
+  border: 0;
+  width: 100%;
+  position: relative;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+/* @atlaskit/focus-ring `isInset` */
+.tree-item__button:focus { outline: none; }
+.tree-item__button:focus-visible {
+  outline: var(--ds-border-width-focused, 2px) solid var(--ds-border-focused);
+  outline-offset: calc(-1 * var(--ds-border-width-focused, 2px));
+}
+.tree-item__inner {
+  padding: var(--ds-space-100);
+  padding-right: 40px;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  background: var(--ds-background-neutral-subtle);
+  border-radius: 3px;
+}
+.tree-item__inner.is-dragging { opacity: 0.4; }
+.tree-item__label {
+  flex-grow: 1;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tree-item__id {
+  margin: 0;
+  /* `color.text.subtlest` (not `color.text.disabled`) so the inline `<code>`
+     `Draft` label meets WCAG AA contrast. */
+  color: var(--ds-text-subtlest);
+}
+.tree-item__full-width { position: absolute; inset: 0; }
+.tree-item__children { padding-left: var(--ds-space-250); }
+.tree-item__action { position: absolute; top: 8px; right: 8px; width: 24px; padding: 0; }
+.tree-child-icon { flex-shrink: 0; }
+.tree-child-icon circle { fill: var(--ds-icon); }
+.tree-item-preview {
+  background: var(--ds-surface-raised);
+  padding: var(--ds-space-100);
+  border-radius: 3px;
+}

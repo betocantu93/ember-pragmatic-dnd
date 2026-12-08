@@ -24,7 +24,7 @@ export interface AutoScrollForTextSelectionSignature {
   Args: { Named: Omit<AutoScrollForTextSelectionArgs, 'element'> };
 }
 
-export const autoScrollForTextSelection = makeAutoScrollModifier<AutoScrollForTextSelectionSignature>(upstream);
+export const autoScrollForTextSelection = /* @__PURE__ */ makeAutoScrollModifier<AutoScrollForTextSelectionSignature>(upstream);
 
 export function autoScrollWindowForTextSelection(owner: object, args: AutoScrollWindowForTextSelectionArgs = {}): void {
   registerForOwner(owner, args, upstreamWindow);

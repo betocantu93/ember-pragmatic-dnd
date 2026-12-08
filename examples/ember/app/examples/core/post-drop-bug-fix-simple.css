@@ -1,0 +1,50 @@
+/* core/post-drop-bug-fix-simple */
+.pdbf-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-100);
+}
+.pdbf-title {
+  text-align: center;
+}
+.pdbf-interactive {
+  position: relative;
+}
+.pdbf-interactive::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  top: var(--ds-space-0);
+  left: var(--ds-space-0);
+  padding: var(--ds-space-100);
+}
+.pdbf-interactive:hover::before {
+  content: ':hover';
+  background-color: var(--ds-background-accent-green-subtler);
+}
+.pdbf-list {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  width: 600px;
+  margin: 0 auto;
+  background: var(--ds-surface-sunken);
+  height: 500px;
+  overflow: scroll;
+  position: relative;
+}
+.pdbf-card {
+  box-shadow: var(--ds-shadow-raised);
+  background-color: var(--ds-surface-raised);
+  justify-content: center;
+  padding: var(--ds-space-100);
+  text-align: center;
+  position: relative;
+  flex-shrink: 0;
+  border-width: var(--ds-border-width);
+  border-color: var(--ds-border);
+  border-style: solid;
+}
+.pdbf-card.is-over {
+  background-color: var(--ds-background-accent-blue-subtle);
+}

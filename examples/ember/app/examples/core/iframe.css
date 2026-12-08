@@ -1,0 +1,29 @@
+/* core/iframe */
+.iframe-app {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-100);
+  user-select: none;
+}
+.iframe-app.is-in-iframe {
+  background-color: var(--ds-background-accent-blue-subtlest);
+}
+.iframe-draggable {
+  background-color: var(--ds-background-accent-blue-subtle);
+  padding: var(--ds-space-075);
+}
+.iframe-drop-target {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-100);
+  background-color: var(--ds-background-accent-green-subtlest);
+  min-height: 12rem; /* size.1000 */
+  padding: var(--ds-space-075);
+}
+.iframe-child {
+  width: 600px;
+  height: 600px;
+  border-width: var(--ds-border-width-selected);
+  border-color: var(--ds-border);
+  border-style: solid;
+}

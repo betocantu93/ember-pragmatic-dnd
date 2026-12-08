@@ -1,0 +1,59 @@
+/* documentation/examples/drawing.tsx */
+.drawing-container {
+  position: relative;
+  display: flex;
+  height: 400px;
+  overflow: hidden;
+  border-radius: var(--ds-radius-small, 4px);
+  background: var(--ds-surface-raised);
+  box-shadow: var(--ds-shadow-raised);
+}
+.drawing-sidebar {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  display: flex;
+  width: max-content;
+  padding: 16px;
+  gap: 16px;
+  border-radius: 4px;
+  background: var(--ds-surface-overlay);
+  box-shadow: var(--ds-shadow-overlay);
+}
+.drawing-swatches { display: flex; gap: var(--ds-space-100); }
+.drawing-swatch {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: var(--ds-border-width-selected) solid var(--ds-border);
+  border-radius: var(--ds-radius-full);
+  color: var(--ds-text-inverse);
+  cursor: pointer;
+}
+.drawing-swatch .ex-icon { color: inherit; }
+/* @atlaskit/focus-ring */
+.drawing-swatch:focus { outline: none; }
+.drawing-swatch:focus-visible {
+  outline: var(--ds-border-width-focused, 2px) solid var(--ds-border-focused);
+  outline-offset: var(--ds-space-025);
+}
+.drawing-divider {
+  display: flex;
+  width: 1px;
+  height: var(--ds-space-400);
+  background: var(--ds-border);
+}
+/* `appearance="danger"` (not in the shared Button stand-in) */
+.ex-button.drawing-reset { background: var(--ds-background-danger-bold); color: var(--ds-text-inverse); }
+.ex-button.drawing-reset:hover { background: var(--ds-background-danger-bold-hovered); }
+.ex-button.drawing-reset:active { background: var(--ds-background-danger-bold-pressed); }
+.drawing-canvas {
+  width: 100%;
+  height: 100%;
+}

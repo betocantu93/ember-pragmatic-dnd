@@ -17,4 +17,4 @@ export interface UnsafeOverflowAutoScrollForElementsSignature {
 }
 
 export const unsafeOverflowAutoScrollForElements =
-  makeAutoScrollModifier<UnsafeOverflowAutoScrollForElementsSignature>(upstream);
+  /* @__PURE__ */ makeAutoScrollModifier<UnsafeOverflowAutoScrollForElementsSignature>(upstream);

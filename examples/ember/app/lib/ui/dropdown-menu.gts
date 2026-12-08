@@ -92,6 +92,12 @@ export default class DropdownMenu extends Component<DropdownMenuSignature> {
       sync();
     };
     const onKeydown = (event: KeyboardEvent) => {
+      // A menu opened with the mouse leaves focus on the trigger: Escape still closes it.
+      if (event.key === 'Escape' && this.isOpen) {
+        event.preventDefault();
+        this.close(true);
+        return;
+      }
       if (event.key === 'ArrowDown' && !this.isOpen) {
         event.preventDefault();
         this.toggle(true);

@@ -1,0 +1,20 @@
+/* live-region/examples/01-list-with-inline-buttons.tsx */
+.lr-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+.lr-list-item {
+  display: flex;
+  max-width: 240px;
+  padding: 8px;
+  align-items: center;
+  border-radius: 3px;
+  background: var(--ds-surface-raised);
+  box-shadow: var(--ds-shadow-raised);
+}
+.lr-list-item__label { flex: 1; padding: 0 8px; }
+.lr-button-group { display: inline-flex; gap: var(--ds-space-050); }
+.lr-arrow--down { transform: rotate(180deg); }
+.lr-button-group [aria-disabled='true'] { cursor: not-allowed; color: var(--ds-text-disabled); }

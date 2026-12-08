@@ -7,6 +7,9 @@ const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_PATH;
 
 export default defineConfig({
   testDir: '.',
+  // One tsconfig for every spec: its `paths` map the Atlassian-internal imports to shim/. (The
+  // vendored upstream/packages/core/tsconfig.json is test data for external-files.spec.ts.)
+  tsconfig: './tsconfig.json',
   testMatch: ['upstream/**/*.spec.{ts,tsx}', 'ember/**/*.spec.ts'],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

@@ -1,0 +1,27 @@
+/* core/file */
+.file-app {
+  display: flex;
+  padding: var(--grid);
+  align-items: center;
+  gap: calc(var(--grid) * 2);
+  flex-direction: column;
+}
+.file-drop-target {
+  display: flex;
+  padding: calc(var(--grid) * 6) calc(var(--grid) * 4);
+  align-items: center;
+  justify-content: center;
+  background: var(--ds-surface-sunken);
+  border-radius: var(--border-radius);
+  /* `color.text.subtlest` (not `color.text.disabled`) so the placeholder label meets WCAG AA
+   * contrast against the sunken background. */
+  color: var(--ds-text-subtlest);
+  font-size: 1.4rem;
+}
+.file-drop-target.is-potential {
+  background: var(--ds-background-discovery);
+}
+.file-drop-target.is-over {
+  background: var(--ds-background-selected-hovered);
+  color: var(--ds-text-selected);
+}

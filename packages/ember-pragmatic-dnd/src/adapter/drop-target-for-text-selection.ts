@@ -23,7 +23,7 @@ export interface DropTargetForTextSelectionSignature {
 
 // Text selection drags have no `onGenerateDragPreview` (the browser draws the selection).
 export const dropTargetForTextSelection =
-  makeDropTargetModifier<DropTargetForTextSelectionSignature>(upstream, [
+  /* @__PURE__ */ makeDropTargetModifier<DropTargetForTextSelectionSignature>(upstream, [
     'onDragStart',
     'onDrag',
     'onDropTargetChange',

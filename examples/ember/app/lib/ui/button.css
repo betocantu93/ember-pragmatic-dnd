@@ -1,0 +1,50 @@
+/* Stand-ins for @atlaskit/button and @atlaskit/icon (lib/ui/button.gts), styled with ADS tokens. */
+.ex-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-050);
+  height: 32px;
+  padding: 0 var(--ds-space-150);
+  border: 0;
+  border-radius: var(--ds-radius-small);
+  font: var(--ds-font-body);
+  font-weight: var(--ds-font-weight-medium, 500);
+  white-space: nowrap;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background 0.1s ease-out;
+}
+.ex-button:focus { outline: none; }
+.ex-button:focus-visible {
+  outline: var(--ds-border-width-focused, 2px) solid var(--ds-border-focused);
+  outline-offset: var(--ds-space-025);
+}
+.ex-button--compact { height: 24px; padding: 0 var(--ds-space-100); }
+.ex-button--icon { width: 32px; padding: 0; }
+.ex-button--icon.ex-button--compact { width: 24px; }
+.ex-button--default { background: var(--ds-background-neutral); color: var(--ds-text-subtle); }
+.ex-button--default:hover { background: var(--ds-background-neutral-hovered); }
+.ex-button--default:active { background: var(--ds-background-neutral-pressed); }
+.ex-button--subtle { background: var(--ds-background-neutral-subtle); color: var(--ds-text-subtle); }
+.ex-button--subtle:hover { background: var(--ds-background-neutral-subtle-hovered); }
+.ex-button--subtle:active { background: var(--ds-background-neutral-subtle-pressed); }
+.ex-button--primary { background: var(--ds-background-brand-bold); color: var(--ds-text-inverse); }
+.ex-button--primary:hover { background: var(--ds-background-brand-bold-hovered); }
+.ex-button--primary:active { background: var(--ds-background-brand-bold-pressed); }
+.ex-button__icon { display: inline-flex; }
+.ex-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; color: var(--ds-icon); }
+.ex-button .ex-icon { color: inherit; }
+.ex-icon--spacious { width: 24px; height: 24px; }
+.ex-icon svg { overflow: hidden; pointer-events: none; }
+.ex-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

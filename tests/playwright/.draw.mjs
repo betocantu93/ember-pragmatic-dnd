@@ -1,0 +1,12 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' });
+const page = await browser.newPage({ viewport: { width: 1000, height: 600 } });
+await page.goto('http://localhost:4313/examples/documentation/drawing');
+await page.waitForTimeout(800);
+const box = await page.getByTestId('drawing-canvas').boundingBox();
+await page.getByRole('button', { name: 'purple' }).click();
+await page.mouse.move(box.x + 100, box.y + 100); await page.mouse.down();
+for (let i = 1; i <= 30; i++) await page.mouse.move(box.x + 100 + i * 20, box.y + 100 + Math.sin(i / 3) * 60);
+await page.mouse.up();
+await page.screenshot({ path: '/tmp/claude-0/s/827331316719/scratchpad/drawing.png' });
+await browser.close();

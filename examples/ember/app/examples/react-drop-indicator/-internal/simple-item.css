@@ -1,0 +1,11 @@
+/* react-drop-indicator/examples/constellation/simple-item.tsx */
+.rdi-simple-item {
+  position: relative;
+}
+.rdi-simple-item__content {
+  padding: var(--ds-space-100);
+  background-color: var(--ds-surface);
+  border-width: var(--ds-border-width);
+  border-style: solid;
+  border-color: var(--ds-border);
+}

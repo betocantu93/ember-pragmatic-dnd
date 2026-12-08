@@ -1,0 +1,29 @@
+/* documentation/examples/grid.vr.ap.tsx (`--grid` comes from upstream's util/global-styles.tsx) */
+.grid-example {
+  --grid: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 96px);
+  gap: var(--grid);
+}
+.grid-item {
+  width: 100%;
+  box-sizing: border-box;
+  object-fit: cover;
+  padding: var(--ds-space-050);
+  border-radius: var(--ds-radius-small, 4px);
+  background: var(--ds-surface-raised);
+  box-shadow: var(--ds-shadow-raised);
+  /* durations.small, easeInOut from @atlaskit/motion */
+  transition: all 100ms cubic-bezier(0.15, 1, 0.3, 1);
+  -webkit-touch-callout: none; /* needed to avoid a "save image" popup on iOS */
+}
+.grid-item--idle:hover {
+  background: var(--ds-surface-overlay);
+  box-shadow: var(--ds-shadow-overlay);
+}
+.grid-item--dragging { filter: grayscale(0.8); }
+.grid-item--over {
+  transform: scale(1.1) rotate(8deg);
+  filter: brightness(1.15);
+  box-shadow: var(--ds-shadow-overlay);
+}

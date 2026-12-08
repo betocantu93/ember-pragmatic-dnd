@@ -1,0 +1,98 @@
+/* documentation/board (examples/pieces/board/*) */
+.board {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: var(--ds-space-200);
+  height: 480px;
+}
+
+/* @atlaskit/heading */
+.board-heading-xxsmall { font: var(--ds-font-heading-xxsmall); color: var(--ds-text); }
+.board-heading-xsmall { font: var(--ds-font-heading-xsmall); color: var(--ds-text); }
+
+/* Column */
+.board-column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 250px;
+  background-color: var(--ds-surface-sunken);
+  border-radius: var(--ds-radius-xlarge);
+  transition: background 350ms cubic-bezier(0.15, 1, 0.3, 1);
+}
+.board-column.is-idle { cursor: grab; }
+.board-column.is-is-card-over { background-color: var(--ds-background-selected-hovered); }
+/**
+ * **Browser bug workaround**
+ *
+ * _Problem_
+ * When generating a drag preview for an element
+ * that has an inner scroll container, the preview can include content
+ * vertically before or after the element
+ *
+ * _Fix_
+ * We make the column a new stacking context when the preview is being generated.
+ * We are not making a new stacking context at all times, as this _can_ mess up
+ * other layering components inside of your card
+ *
+ * _Fix: Safari_
+ * We have not found a great workaround yet. So for now we are just rendering
+ * a custom drag preview
+ */
+.board-column.is-generate-column-preview { isolation: isolate; }
+.board-column__stack {
+  display: flex;
+  flex-direction: column;
+  /* allow the container to be shrunk by a parent height */
+  min-height: 0;
+  /* ensure our card list grows to be all the available space
+     so that users can easily drop on en empty list */
+  flex-grow: 1;
+}
+.board-column__stack.is-dragging { opacity: 0.4; }
+.board-column__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--ds-space-200);
+  padding-block-start: var(--ds-space-100);
+  color: var(--ds-text-subtlest);
+  user-select: none;
+}
+.board-column__scroll { height: 100%; overflow-y: auto; }
+.board-column__cards {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: var(--ds-space-100);
+  gap: var(--ds-space-100);
+}
+.board-column-safari-preview {
+  width: 250px;
+  padding: var(--ds-space-200);
+  background-color: var(--ds-surface-sunken);
+  border-radius: var(--ds-radius-small);
+}
+
+/* Card */
+.board-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--ds-space-100);
+  width: 100%;
+  padding: var(--ds-space-100);
+  background-color: var(--ds-surface);
+  border-radius: var(--ds-radius-large);
+}
+.board-card:hover { background-color: var(--ds-surface-hovered); }
+.board-card.is-idle { cursor: grab; box-shadow: var(--ds-shadow-raised); }
+.board-card.is-dragging { opacity: 0.4; box-shadow: var(--ds-shadow-raised); }
+/* no shadow for preview - the platform will add it's own drop shadow */
+.board-card__avatar { display: inline-flex; pointer-events: none; }
+.board-card__text { display: flex; flex-direction: column; flex-grow: 1; gap: var(--ds-space-050); min-width: 0; }
+.board-card__role { margin: 0; font: var(--ds-font-body-small); }
+.board-card__button { align-self: start; }

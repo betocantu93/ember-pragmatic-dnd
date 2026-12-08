@@ -1,0 +1,24 @@
+/* react-drop-indicator/examples/internal/layout.tsx */
+.rdi-layout {
+  display: flex;
+  padding: 32px;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+/* react-drop-indicator/examples/constellation/tree-item.tsx */
+.rdi-tree-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rdi-tree-item {
+  position: relative;
+  display: flex;
+  min-width: 120px;
+  padding: 8px;
+  padding-left: calc(var(--horizontal-indent) + 1ch);
+  align-items: center;
+  gap: 4px;
+  border-radius: 3px;
+  background-color: var(--ds-surface-sunken);
+}

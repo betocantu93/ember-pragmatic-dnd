@@ -17,4 +17,4 @@ export interface UnsafeOverflowAutoScrollForTextSelectionSignature {
 }
 
 export const unsafeOverflowAutoScrollForTextSelection =
-  makeAutoScrollModifier<UnsafeOverflowAutoScrollForTextSelectionSignature>(upstream);
+  /* @__PURE__ */ makeAutoScrollModifier<UnsafeOverflowAutoScrollForTextSelectionSignature>(upstream);

@@ -1,0 +1,38 @@
+.perf-board {
+  display: flex;
+  gap: var(--ds-space-200);
+  height: 560px;
+  overflow-x: auto;
+  padding: var(--ds-space-100);
+}
+.perf-column {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 220px;
+  border-radius: var(--ds-radius-large, 8px);
+  background: var(--ds-background-neutral);
+}
+.perf-column.is-over { background: var(--ds-background-selected-hovered, #CFE1FD); }
+.perf-column h3 {
+  margin: 0;
+  padding: var(--ds-space-100) var(--ds-space-150);
+  font: var(--ds-font-heading-xsmall);
+}
+.perf-column h3 small { color: var(--ds-text-subtlest); font: var(--ds-font-body-small); }
+.perf-column__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-100);
+  overflow-y: auto;
+  padding: var(--ds-space-100);
+}
+.perf-card {
+  position: relative;
+  padding: var(--ds-space-100) var(--ds-space-150);
+  border-radius: var(--ds-radius-medium, 6px);
+  background: var(--ds-surface-raised);
+  box-shadow: var(--ds-shadow-raised);
+  cursor: grab;
+}
+.perf-card.is-dragging { opacity: 0.4; }

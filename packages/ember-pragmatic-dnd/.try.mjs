@@ -1,3 +1,4 @@
+// Ember versions ember-pragmatic-dnd is tested against (DESIGN.md 5). Floor: 5.8 LTS.
 // When building your addon for older Ember versions you need to have the required files
 const compatFiles = {
   'ember-cli-build.cjs': `const EmberApp = require('ember-cli/lib/broccoli/ember-app');
@@ -56,6 +57,22 @@ export default {
       npm: {
         devDependencies: {
           'ember-source': 'npm:ember-source@~6.4.0',
+        },
+      },
+    },
+    {
+      name: 'ember-lts-6.8',
+      npm: {
+        devDependencies: {
+          'ember-source': 'npm:ember-source@~6.8.0',
+        },
+      },
+    },
+    {
+      name: 'ember-lts-6.12',
+      npm: {
+        devDependencies: {
+          'ember-source': 'npm:ember-source@~6.12.0',
         },
       },
     },

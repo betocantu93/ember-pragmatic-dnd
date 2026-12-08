@@ -24,7 +24,7 @@ export interface AutoScrollForElementsSignature {
   Args: { Named: Omit<AutoScrollForElementsArgs, 'element'> };
 }
 
-export const autoScrollForElements = makeAutoScrollModifier<AutoScrollForElementsSignature>(upstream);
+export const autoScrollForElements = /* @__PURE__ */ makeAutoScrollModifier<AutoScrollForElementsSignature>(upstream);
 
 export function autoScrollWindowForElements(owner: object, args: AutoScrollWindowForElementsArgs = {}): void {
   registerForOwner(owner, args, upstreamWindow);

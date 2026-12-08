@@ -1,0 +1,71 @@
+/* Layouts shared by the react-drop-indicator constellation showcases */
+.rdi-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-200);
+  max-width: 300px;
+}
+.rdi-edge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ds-space-200);
+}
+.rdi-stack { display: flex; flex-direction: column; }
+.rdi-stack--050 { gap: var(--ds-space-050); }
+.rdi-stack--100 { gap: var(--ds-space-100); }
+.rdi-stack--200 { gap: var(--ds-space-200); }
+.rdi-stack--300 { gap: var(--ds-space-300); }
+.rdi-stack--400 { gap: var(--ds-space-400); }
+.rdi-inline { display: flex; flex-direction: row; }
+.rdi-row {
+  display: flex;
+  flex-direction: row;
+  gap: var(--ds-space-400);
+  align-items: center;
+}
+.rdi-heading-small {
+  margin: 0;
+  font: var(--ds-font-heading-small);
+  color: var(--ds-text);
+}
+.rdi-text { margin: 0; font: var(--ds-font-body); color: var(--ds-text); }
+.rdi-text--discovery { color: var(--ds-text-discovery); }
+.rdi-indent-outer {
+  position: relative;
+  border-width: var(--ds-border-width);
+  border-style: dotted;
+  border-color: var(--ds-border-discovery);
+  min-height: var(--ds-space-400);
+}
+.rdi-overlap {
+  display: flex;
+  flex-direction: row;
+  gap: var(--ds-space-200);
+  align-items: center;
+}
+.rdi-overlap__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-200);
+  width: 300px;
+  flex-shrink: 0;
+}
+.rdi-overlap__note {
+  display: flex;
+  gap: var(--ds-space-200);
+  align-items: center;
+}
+.rdi-app-tile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--ds-space-300);
+  height: var(--ds-space-300);
+  border-radius: var(--ds-radius-small);
+  background-color: var(--ds-background-success-bold);
+  color: var(--ds-icon-inverse);
+}
+.rdi-app-tile svg { width: 16px; height: 16px; }
+.rdi-padded { padding: var(--ds-space-100); }

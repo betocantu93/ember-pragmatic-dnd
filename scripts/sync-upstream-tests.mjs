@@ -32,7 +32,12 @@ const VENDORED_DIRS = [
   'packages/react-accessibility/__tests__/playwright',
 ];
 /** Single upstream files imported at runtime by the specs. */
-const VENDORED_FILES = ['packages/documentation/examples/pieces/tree-legacy/constants.ts'];
+const VENDORED_FILES = [
+  'packages/documentation/examples/pieces/tree-legacy/constants.ts',
+  // external-files.spec.ts drops these two files (read relative to the spec's __dirname)
+  'packages/core/package.json',
+  'packages/core/tsconfig.json',
+];
 /** Upstream files whose diff is the porting to-do list when the pin moves. */
 const WATCH_PATHS = [
   'packages/documentation/examples',

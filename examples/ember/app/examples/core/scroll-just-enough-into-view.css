@@ -1,0 +1,25 @@
+/* core/scroll-just-enough-into-view (and core/examples/_util/scrollable-drop-target.tsx) */
+.sjeiv-container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  /* Intentionally too small to fit all of the cards, so we can test the
+   * `scrollJustEnoughIntoView` behaviour. */
+  height: 72px;
+  gap: var(--ds-space-100);
+  overflow: auto;
+  width: 240px;
+  margin-inline: auto;
+  padding: var(--ds-space-100);
+}
+.sjeiv-card {
+  height: 48px;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  box-shadow: var(--ds-shadow-raised);
+  background: var(--ds-surface-raised);
+  width: 100%;
+  justify-content: center;
+  border-radius: var(--border-radius);
+}

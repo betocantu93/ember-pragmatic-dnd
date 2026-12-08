@@ -1,0 +1,6 @@
+/* Port of `core/examples/_util/global-styles.tsx`: the CSS variables some core examples use. */
+:root {
+  --grid: 8px;
+  --border-radius: 2px;
+  --border-width: 2px;
+}

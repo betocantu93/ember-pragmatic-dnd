@@ -138,7 +138,7 @@ export interface DropTargetForElementsSignature {
  * Makes the element a drop target for draggable elements: upstream
  * `dropTargetForElements({ element, ...args })` for the element's lifetime.
  */
-export const dropTargetForElements = makeDropTargetModifier<DropTargetForElementsSignature>(
+export const dropTargetForElements = /* @__PURE__ */ makeDropTargetModifier<DropTargetForElementsSignature>(
   upstreamDropTargetForElements,
 );
 
