@@ -27,7 +27,7 @@ test('virtual list: only the visible items are rendered, and scrolling renders m
   expect(errors).toEqual([]);
 });
 
-test('virtual list: reorder by dragging the handle; auto-scroll; menu', async ({ page }) => {
+test('virtual list: reorder by dragging the handle; auto-scroll', async ({ page }) => {
   const errors = collectErrors(page);
   await visit(page, 'documentation/virtual-list');
   expect((await visibleOrder(page)).slice(0, 4)).toEqual(['task:0', 'task:1', 'task:2', 'task:3']);
@@ -47,9 +47,15 @@ test('virtual list: reorder by dragging the handle; auto-scroll; menu', async ({
   await startDrag(page, handle(page, 'task:1'), container, { x: 100, y: c.height - 10 });
   await expect.poll(() => container.evaluate((el) => el.scrollTop), { timeout: 5000 }).toBeGreaterThan(200);
   await page.mouse.up();
+  expect(errors).toEqual([]);
+});
 
-  // menu alternative: "Move to bottom" moves the item to the end and scrolls to it
-  await container.evaluate((el) => (el.scrollTop = 0));
+// Its own page: after a drag released over the container's edge, WebKit's drag emulation in
+// Playwright can leave the pointer in a state where the next click never lands.
+test('virtual list: menu alternative, "Move to bottom"', async ({ page }) => {
+  const errors = collectErrors(page);
+  await visit(page, 'documentation/virtual-list');
+  // "Move to bottom" moves the item to the end and scrolls to it
   await handle(page, 'task:2').click();
   await page.getByRole('menuitem', { name: 'Move to bottom' }).click();
   await expect(item(page, 'task:2')).toBeInViewport();
