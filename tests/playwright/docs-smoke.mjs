@@ -58,8 +58,16 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 const problems = [];
 let current = '';
 page.on('pageerror', (e) => problems.push(`${current}: ${e.message}`));
-page.on('console', (m) => m.type() === 'error' && problems.push(`${current}: console: ${m.text()}`));
-page.on('response', (r) => r.status() >= 400 && problems.push(`${current}: ${r.status()} ${r.url()}`));
+// Chromium sometimes requests /favicon.ico at the server root by itself (the site's icon is
+// <base>favicon.svg): that request is the browser's, not the page's.
+const browserOwn = (url) => new URL(url).pathname === '/favicon.ico';
+page.on('console', (m) => {
+  if (m.type() !== 'error' || browserOwn(m.location().url || 'http://x/')) return;
+  problems.push(`${current}: console: ${m.text()}`);
+});
+page.on('response', (r) => {
+  if (r.status() >= 400 && !browserOwn(r.url())) problems.push(`${current}: ${r.status()} ${r.url()}`);
+});
 
 let demos = 0;
 const pages = await htmlPages(dist);

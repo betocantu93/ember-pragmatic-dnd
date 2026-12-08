@@ -6,8 +6,9 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev",
-    "build": "vitepress build",
+    "sync-public": "node -e \"require('fs').cpSync('../examples/ember/public/icons','public/icons',{recursive:true})\"",
+    "dev": "pnpm sync-public && vitepress dev",
+    "build": "pnpm sync-public && vitepress build",
     "preview": "vitepress preview"
   },
   "dependencies": {

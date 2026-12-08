@@ -3,7 +3,7 @@
 Ember bindings for Atlassian's [Pragmatic drag and drop](https://atlassian.design/components/pragmatic-drag-and-drop)
 (`@atlaskit/pragmatic-drag-and-drop` 4.x and its optional packages), plus Glimmer ports of its two
 React-only packages (`react-drop-indicator`, `react-accessibility`).
-Design date: 2026-12-08. Status: see [Milestones](#9-milestones).
+Design date: 2026-12-08. Status: M0–M4 implemented; Firefox/WebKit e2e and the try matrix run in CI only (section 9).
 
 Reference checkout: `atlassian/pragmatic-drag-and-drop` at `d5913ed39fcfddf52c3d6f5a7c61acd0900a9d82`
 (2026-12-03), the commit pinned in `tests/playwright/UPSTREAM.json`.
@@ -176,29 +176,35 @@ to `source.data` in callbacks.
 Every example lives at `examples/ember/app/examples/<upstream package>/<example>.gts`, is served at
 `/examples/<package>/<example>` (the path the vendored specs visit) and is mounted live in the docs.
 
-| Upstream example | Ember example | Vendored spec | Status |
+| Upstream example | Ember example | Vendored spec | Status (Chromium) |
 |---|---|---|---|
-| documentation/list.vr.ap.tsx | documentation/list.gts | list-menu-focus.spec.ts | ported, 4/4 Chromium |
-| documentation/board.vr.ap.tsx (+ pieces/board) | documentation/board.gts | board.spec.ts | in progress |
-| documentation/tree.vr.ap.tsx (+ pieces/tree) | documentation/tree.gts | tree.spec.ts | in progress |
-| documentation/tree-legacy.tsx (+ pieces/tree-legacy) | documentation/tree-legacy.gts | tree.spec.ts | in progress |
-| documentation/grid.vr.ap.tsx | documentation/grid.gts | (own spec) | in progress |
-| documentation/table.vr.ap.tsx | documentation/table.gts | (own spec) | in progress |
-| documentation/drawing.tsx | documentation/drawing.gts | (own spec) | in progress |
-| documentation/resizing.tsx | documentation/resizing.gts | (own spec) | in progress |
-| documentation/virtual-list.tsx | documentation/virtual-list.gts | (own spec) | in progress |
-| documentation/pieces/pinned-fields | documentation/pinned-fields.gts | (own spec) | in progress |
-| documentation/chess.tsx (tutorial) | documentation/chess.gts | (own spec) | in progress |
-| core/file.tsx | core/file.gts | external-files.spec.ts | in progress |
-| core/post-drop-bug-fix-simple.tsx | core/post-drop-bug-fix-simple.gts | honey-pot*.spec.ts | in progress |
-| core/iframe.tsx | core/iframe.gts | iframe.spec.ts | in progress |
-| core/scroll-just-enough-into-view.tsx | core/scroll-just-enough-into-view.gts | scroll-just-enough-into-view.spec.ts | in progress |
-| core/stickiness.tsx | core/stickiness.gts | stickiness.spec.tsx | in progress |
-| core/text-selection.tsx | core/text-selection.gts | text-selection.spec.ts | in progress |
-| auto-scroll/over-element.tsx | auto-scroll/over-element.gts | over-element-smoke-test.spec.tsx | in progress |
-| auto-scroll/unsafe-overflow-only.tsx | auto-scroll/unsafe-overflow-only.gts | unsafe-overflow-smoke-test.spec.tsx | in progress |
-| react-accessibility/drag-handle-dropdown-menu.tsx | react-accessibility/drag-handle-dropdown-menu.gts | drag-handle-menu-focus.spec.tsx | in progress |
-| react-drop-indicator constellation showcases | react-drop-indicator/*.gts | (own spec) | in progress |
+| documentation/list.vr.ap.tsx | documentation/list.gts | list-menu-focus.spec.ts | 4/4 |
+| documentation/board.vr.ap.tsx (+ pieces/board, data/people) | documentation/board.gts | board.spec.ts | 4/4 |
+| documentation/tree.vr.ap.tsx (+ pieces/tree) | documentation/tree.gts | tree.spec.ts | 7/7 |
+| documentation/tree-legacy.tsx (+ pieces/tree-legacy) | documentation/tree-legacy.gts | tree.spec.ts | 7/7 |
+| documentation/grid.vr.ap.tsx | documentation/grid.gts | ember/documentation/grid.spec.ts | ported, own spec passes |
+| documentation/table.vr.ap.tsx (+ pieces/table) | documentation/table.gts | own spec | ported, passes |
+| documentation/drawing.tsx | documentation/drawing.gts | own spec | ported, passes |
+| documentation/resizing.tsx | documentation/resizing.gts | own spec | ported, passes |
+| documentation/virtual-list.tsx | documentation/virtual-list.gts | own spec | ported, passes (`@tanstack/virtual-core` instead of the React binding) |
+| documentation/pieces/pinned-fields (current guidelines) | documentation/pinned-fields.gts | own spec | ported, passes |
+| documentation/chess.tsx (+ pieces/chess) | documentation/chess.gts | own spec | ported, passes |
+| documentation/pieces/getting-started/* (tutorial, 8 steps) | documentation/chess-step-1…8.gts | own spec | ported, passes |
+| core/file.tsx | core/file.gts | external-files.spec.ts | 2/2 |
+| core/post-drop-bug-fix-simple.tsx | core/post-drop-bug-fix-simple.gts | honey-pot.spec.ts, honey-pot-with-popover.spec.ts | 6/6 |
+| core/iframe.tsx | core/iframe.gts | iframe.spec.ts | 7/7 |
+| core/scroll-just-enough-into-view.tsx | core/scroll-just-enough-into-view.gts | scroll-just-enough-into-view.spec.ts | 3/3 |
+| core/stickiness.tsx | core/stickiness.gts | stickiness.spec.tsx | 1/1 |
+| core/text-selection.tsx | core/text-selection.gts | text-selection.spec.ts | 2/2 (the drag test only drives Firefox, upstream's own guard) |
+| auto-scroll/over-element.tsx | auto-scroll/over-element.gts | over-element-smoke-test.spec.tsx | 1/1 |
+| auto-scroll/unsafe-overflow-only.tsx | auto-scroll/unsafe-overflow-only.gts | unsafe-overflow-smoke-test.spec.tsx | 1/1 |
+| react-accessibility/drag-handle-dropdown-menu.tsx | react-accessibility/drag-handle-dropdown-menu.gts | drag-handle-menu-focus.spec.tsx | 3/3 |
+| react-drop-indicator constellation showcases (box edge/appearance/type/gap/indent/overlap, border, group, list-item ×2, tree-item) + colors.vr.ap | react-drop-indicator/*.gts | own spec (12 tests) | ported, passes |
+| live-region/examples (basic, list-with-inline-buttons) | live-region/*.gts | own spec | ported, passes |
+| flourish/examples/basic.tsx | flourish/basic.gts | own spec | ported, passes |
+| (none: performance) | ember/performance.gts | ember/perf/performance.spec.ts | section 7 |
+
+**Totals.** Upstream's vendored specs: 13 files, **48/48 tests pass on Chromium** (Firefox and WebKit run in CI). Our own example specs (`tests/playwright/ember/**`): 35/35.
 
 Not ported (and why): `iframe-board`, `trello-like-board-iframe` (embed a separate React app),
 `board-with-multi-drag`, `board-with-overflow-scroll`, `flash-prototype`, `deferred`,
@@ -227,13 +233,25 @@ dependency guardrails, iframe/window detection, external data parsing, public ut
 auto-scroll and live-region unit suites (pure functions, used unwrapped), and react-drop-indicator's
 `react-safety.test.tsx` (React suspense/strict mode/SSR hydration have no Ember equivalent).
 
-Parity counts are in section 9 and README.
+**Counts.** 143 upstream unit tests, all names kept: 95 from 23 core spec files and 48 from react-drop-indicator's colors suite; with 8 Ember-only tests (state, live args, unregistering, auto-scroll), QUnit runs **152/152** on Ember 7.4 and 6.4 LTS locally (the other `.try.mjs` scenarios run in CI).
 
 ## 7. Performance
 
 Upstream sells itself on performance (small core, no per-move React re-render). The Ember layer
 adds: one getter object per registration; per event, a wrapper call that writes tracked state only
-when a value changed. Measured on a 1,000-card board (`tests/playwright/ember/perf/`): see section 9.
+when a value changed. Measured on a 1,000-card board (`tests/playwright/ember/perf/`), same board
+through ember-pragmatic-dnd vs. upstream's functions called by hand (`?mode=raw`), real pointer drag
+across ~40 cards with auto-scroll, Chromium, 5 runs each:
+
+| | raw upstream | ember-pragmatic-dnd |
+|---|---|---|
+| mount | ~430 ms | ~470 ms (+~10%) |
+| frame time during drag, p50 / p95 | 16.7 / 16.7 ms | 16.7 / 16.7 ms |
+| long tasks during drag | 0 | 0 |
+| DOM mutations during drag | ~130 | ~130 |
+
+The spec asserts behavior and that DOM work stays proportional to what changed (< 300 mutations);
+timings are recorded, not thresholded.
 
 ## 8. Risks
 
@@ -249,9 +267,12 @@ when a value changed. Measured on a 1,000-card board (`tests/playwright/ember/pe
 
 - **M0** Scaffold (monorepo, blueprint addon, DESIGN.md). Done.
 - **M1** Core bindings: modifiers, monitors, tracked state, auto-scroll modifiers. Done.
-- **M2** Drop indicator + drag handle ports; QUnit ports of upstream unit tests. In progress.
-- **M3** Examples (all rows of 6.1) passing the vendored specs on Chromium, Firefox, WebKit;
-  1,000-card performance check. In progress.
-- **M4** Docs (VitePress mirroring upstream's docs: core package, optional packages, tutorial,
-  examples, all live), CI (lint, types, publint, try matrix, Playwright × 3 browsers, docs build +
-  smoke + Pages), publish workflow, RELEASE.md.
+- **M2** Drop indicator + drag handle ports; QUnit ports of upstream unit tests. Done (152/152).
+- **M3** Examples (6.1) passing the vendored specs; 1,000-card performance check. Done on Chromium
+  (48/48 upstream, 35/35 own). Firefox/WebKit: CI only (no local browsers).
+- **M4** Docs (42 pages, 48 live demos, smoke-tested), CI (lint, types, publint, tree-shaking check,
+  try matrix, Playwright × 3 browsers, docs build + smoke), Pages deploy, publish workflow,
+  RELEASE.md. Done; first CI run pending the push.
+
+Open: Ember 5.8/5.12 compat scenarios not run locally; examples not ported (6.1 list);
+`DragHandleButton` focus ring uses `:focus-visible` rather than `@atlaskit/focus-ring`'s exact styles.
