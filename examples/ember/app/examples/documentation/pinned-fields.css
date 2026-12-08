@@ -1,0 +1,100 @@
+/* documentation/examples/pieces/pinned-fields/index.tsx, experience/current-guidelines.tsx */
+.pf-container {
+  /* for parent placement */
+  flex-grow: 1;
+  flex-basis: 0;
+  max-width: 400px;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-small);
+}
+.pf-header {
+  padding: var(--ds-space-150);
+  border-bottom: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-small) var(--ds-radius-small) 0 0;
+  background: var(--ds-surface-overlay);
+  font: var(--ds-font-body);
+  font-weight: var(--ds-font-weight-bold);
+}
+.pf-list {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--ds-radius-small);
+  /* Adding some small extra padding so that drop indicators at the top and bottom aren't against
+     the edge of the container. */
+  padding: var(--ds-space-050) var(--ds-space-100);
+}
+.pf-field {
+  position: relative;
+  display: grid;
+  grid-template-columns: min(40%, 140px) 1fr;
+  gap: var(--ds-space-300);
+  align-items: start;
+  margin: 4px 0;
+  padding: 8px 4px;
+  border-radius: 3px;
+  background: var(--ds-surface);
+}
+.pf-field--draggable { cursor: grab; }
+.pf-field__label {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-050);
+  min-height: 24px;
+  color: var(--ds-text-subtle);
+  /* upstream passes the token names as raw values (`font: 'font.body.small'`), which browsers
+     ignore: the label keeps the body font */
+}
+/* Using disabled color tokens is recommended, but does not work well for images or other
+   components we cannot override. */
+.pf-disabled { opacity: 0.4; }
+/* Used to emulate a select */
+.pf-content-with-icon {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.pf-content-with-icon__icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+/* @atlaskit/tag-group + @atlaskit/tag */
+.pf-tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-050);
+}
+.pf-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  max-width: 180px;
+  padding: 0 var(--ds-space-050);
+  border-radius: var(--ds-radius-small);
+  background: var(--ds-background-neutral);
+  color: var(--ds-text);
+  font: var(--ds-font-body);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* @atlaskit/date */
+.pf-date {
+  display: inline-block;
+  padding: 2px var(--ds-space-050);
+  border-radius: var(--ds-radius-small);
+  background: var(--ds-background-neutral);
+  color: var(--ds-text);
+  font: var(--ds-font-body);
+  line-height: 16px;
+  white-space: nowrap;
+}

@@ -1,0 +1,66 @@
+/* documentation/examples/virtual-list.tsx */
+.vl-scroll-container {
+  max-width: 400px;
+  height: 400px;
+  overflow-y: scroll;
+  border: var(--ds-border-width) solid var(--ds-border);
+}
+.vl-inner {
+  position: relative;
+  width: 100%;
+}
+.vl-item-outer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--ds-space-050);
+  background-color: var(--ds-surface);
+}
+.vl-item-relative {
+  position: relative;
+  height: 40px;
+}
+.vl-item-inner {
+  position: relative; /* for drop indicator placement */
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  align-content: center;
+  column-gap: var(--ds-space-100);
+  flex-shrink: 0; /* locking the size */
+  width: 100%;
+  height: 40px;
+  padding: var(--ds-space-050);
+  border: var(--ds-border-width) solid var(--ds-border);
+}
+/* We are applying the disabled effect to the inner element so that the drop indicator (a sibling)
+   is not affected. */
+.vl-item-inner.is-dragging { opacity: 0.4; }
+.vl-item-label {
+  flex-grow: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vl-item-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-100);
+}
+.vl-item-preview {
+  max-width: 360px;
+  padding: var(--ds-space-050) var(--ds-space-100);
+  border-radius: var(--ds-radius-small);
+  background-color: var(--ds-surface-overlay);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Each item is a stacking context (transform): lift the one whose menu is open above the items
+   after it (upstream's menu renders in the top layer). */
+.vl-item-outer:has(.ex-menu) { z-index: 2; }

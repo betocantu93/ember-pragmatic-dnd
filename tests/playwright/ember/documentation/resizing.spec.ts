@@ -25,7 +25,8 @@ test('resizing: dragging the divider resizes the sidebar, within its min and max
 
   // while dragging, the sidebar follows the pointer and the divider ignores the pointer
   await drag(100, async () => {
-    await expect.poll(width).toBe(360);
+    // (`onDrag` runs on the throttled `drag` events: it may lag the pointer by a move or two)
+    await expect.poll(width).toBeGreaterThan(300);
     await expect(divider).toHaveCSS('pointer-events', 'none');
   });
   expect(await width()).toBe(360);

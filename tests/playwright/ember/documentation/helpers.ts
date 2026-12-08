@@ -35,5 +35,10 @@ export async function startDrag(
   await page.waitForTimeout(50);
   const b = await to.boundingBox();
   expect(b).not.toBeNull();
-  await page.mouse.move(b!.x + (x ?? b!.width / 2), b!.y + (y ?? b!.height / 2), { steps: 8 });
+  const tx = b!.x + (x ?? b!.width / 2);
+  const ty = b!.y + (y ?? b!.height / 2);
+  await page.mouse.move(tx, ty, { steps: 8 });
+  // The browser only fires `dragover` when the pointer moves (a person's pointer never stops
+  // exactly): a last tiny move lets `onDrag` run for the drop target just entered.
+  await page.mouse.move(tx + 1, ty, { steps: 1 });
 }

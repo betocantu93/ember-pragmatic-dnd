@@ -66,6 +66,8 @@ test('table: resize a column with the handle between two headers', async ({ page
   await page.mouse.move(x + 5, y, { steps: 2 });
   await page.waitForTimeout(50); // let the browser start the drag
   await page.mouse.move(x + 60, y, { steps: 8 });
+  // the width follows `onDrag` (throttled `drag` events): let one fire at the final position
+  await page.waitForTimeout(100);
   await page.mouse.up();
   // (the drag starts a few pixels after the pointer goes down: the resize is relative to that point)
   const grown = (await width('status')) - status;
